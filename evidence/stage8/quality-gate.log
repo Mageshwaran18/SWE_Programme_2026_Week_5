@@ -1,0 +1,415 @@
+source revision: 72e1a868dd2cd51fdf36bef8b96990b26eaac209
+tools: dotnet 10.0.405, Python 3.13.14, node v26.13.1
+
+===== xunit-rules: dotnet test project/Rules.Tests/Rules.Tests.csproj -c Release --nologo -v q
+Test run for D:\Projects\SWE_Project\final-project\project\Rules.Tests\bin\Release\net10.0\Rules.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    17, Skipped:     0, Total:    17, Duration: 362 ms - Rules.Tests.dll (net10.0)
+
+===== js-rules-parity: node checks/js-rules-parity.mjs project
+  ok   13 fixture files present (found 13)
+  ok   F01: Start: initial state from the reference board
+  ok   F01: input not mutated
+  ok   F02: East from the start is accepted and costs one move
+  ok   F02: input not mutated
+  ok   F03: Moving into the wall is rejected and state is unchanged
+  ok   F03: input not mutated
+  ok   F04: Moving off the board edge is rejected and state is unchanged
+  ok   F04: input not mutated
+  ok   F05: Reaching the treasure scores ten and records it once
+  ok   F05: input not mutated
+  ok   F06: Reaching the exit holding the treasure wins
+  ok   F06: input not mutated
+  ok   F07: Final-move win: winning is checked before the zero-budget loss
+  ok   F07: input not mutated
+  ok   F08: Spending the last move without winning loses
+  ok   F08: input not mutated
+  ok   F09A: Actions after a win are rejected and state is unchanged
+  ok   F09A: input not mutated
+  ok   F09B: Actions after a loss are rejected and state is unchanged
+  ok   F09B: input not mutated
+  ok   F10A: An unknown direction is rejected as invalid
+  ok   F10A: input not mutated
+  ok   F10B: A missing direction is rejected as invalid
+  ok   F10B: input not mutated
+  ok   F11: Reaching the exit without the treasure does not win
+  ok   F11: input not mutated
+  ok   re-entering collected treasure: score stays 10, t1 once, one move charged
+PASS JS rules parity
+
+===== http-suite: python -I ../Week_5/Week_5/Assests/integrated-release/run.py test --source project --workspace attempts/s8-gate2-http
+source: D:\Projects\SWE_Project\final-project\project
+build: dotnet build C:\Users\<user>\AppData\Local\Temp\w5b-gxdrv70l\src\Academy.slnx -c Release (log: D:\Projects\SWE_Project\final-project\attempts\s8-gate2-http\build.log)
+migrate: Applied migrations: 20261010222958_InitialSessions / Database: D:\Projects\SWE_Project\final-project\attempts\s8-gate2-http\data\game.db
+hint server: simulated model mode 'success' on port 55408
+api: http://127.0.0.1:55407 (database D:\Projects\SWE_Project\final-project\attempts\s8-gate2-http\data\game.db)
+tests: dotnet Tests/bin/Release/net10.0/Tests.dll
+Testing http://127.0.0.1:55407
+  ok   create returns 201
+  ok   created state equals F01
+  ok   legal East returns 200
+  ok   East moves to x=1
+  ok   East leaves five moves
+  ok   GET /api/sessions/56c3b15868d34de1b829b984c02846a6 returns 200
+  ok   subsequent GET equals the confirmed envelope
+  ok   South into the wall returns 409
+  ok   South into the wall: code ILLEGAL_ACTION
+  ok   South into the wall: non-empty requestId
+  ok   GET /api/sessions/56c3b15868d34de1b829b984c02846a6 returns 200
+  ok   GET after the wall equals the confirmed envelope
+  ok   malformed JSON returns 400
+  ok   malformed JSON: code INVALID_REQUEST
+  ok   malformed JSON: non-empty requestId
+  ok   GET /api/sessions/56c3b15868d34de1b829b984c02846a6 returns 200
+  ok   GET after malformed JSON equals the confirmed envelope
+  ok   unknown direction 'up' returns 400
+  ok   unknown direction: code INVALID_REQUEST
+  ok   unknown direction: non-empty requestId
+  ok   GET /api/sessions/56c3b15868d34de1b829b984c02846a6 returns 200
+  ok   GET after the unknown direction is unchanged
+  ok   after-write failure returns 500
+  ok   after-write failure: code SAVE_FAILED
+  ok   after-write failure: non-empty requestId
+  ok   GET /api/sessions/56c3b15868d34de1b829b984c02846a6 returns 200
+  ok   GET after SAVE_FAILED keeps every confirmed field
+  ok   G2: create returns 201
+  G2 session 8a2d326e709740359d33a8caa936e587
+  ok   G2: east returns 200
+  ok   G2: east returns 200
+  ok   G2: south returns 200
+  ok   G2: south returns 200
+  ok   G2: East/East/South/South state equals F06 (won, score 10, (2,2), 2 moves, [t1])
+  ok   GET /api/sessions/8a2d326e709740359d33a8caa936e587 returns 200
+  ok   G2: GET after the win equals the winning envelope
+  ok   G2: action after completion returns 409
+  ok   G2: action after completion: code GAME_COMPLETE
+  ok   G2: action after completion: non-empty requestId
+  ok   GET /api/sessions/8a2d326e709740359d33a8caa936e587 returns 200
+  ok   G2: GET after the rejected action still equals the winning envelope
+PASS HTTP integration tests (session 56c3b15868d34de1b829b984c02846a6)
+tests exit 0
+PASS run.py test (workspace D:\Projects\SWE_Project\final-project\attempts\s8-gate2-http)
+
+===== rehearse-success: python -I ../Week_5/Week_5/Assests/integrated-release/run.py rehearse --source project --workspace attempts/s8-gate2-rehearse-success --hint-mode success
+source: D:\Projects\SWE_Project\final-project\project
+build: dotnet build C:\Users\<user>\AppData\Local\Temp\w5b-3i1f5hmq\src\Academy.slnx -c Release (log: D:\Projects\SWE_Project\final-project\attempts\s8-gate2-rehearse-success\build.log)
+migrate: Applied migrations: 20261010222958_InitialSessions / Database: D:\Projects\SWE_Project\final-project\attempts\s8-gate2-rehearse-success\data\game.db
+hint server: simulated model mode 'success' on port 58375
+api: http://127.0.0.1:58374 (database D:\Projects\SWE_Project\final-project\attempts\s8-gate2-rehearse-success\data\game.db)
+tests: dotnet Tests/bin/Release/net10.0/Tests.dll
+Testing http://127.0.0.1:58374
+  ok   create returns 201
+  ok   created state equals F01
+  ok   legal East returns 200
+  ok   East moves to x=1
+  ok   East leaves five moves
+  ok   GET /api/sessions/aae6d5740cd241b3b178f27ba09e4c6a returns 200
+  ok   subsequent GET equals the confirmed envelope
+  ok   South into the wall returns 409
+  ok   South into the wall: code ILLEGAL_ACTION
+  ok   South into the wall: non-empty requestId
+  ok   GET /api/sessions/aae6d5740cd241b3b178f27ba09e4c6a returns 200
+  ok   GET after the wall equals the confirmed envelope
+  ok   malformed JSON returns 400
+  ok   malformed JSON: code INVALID_REQUEST
+  ok   malformed JSON: non-empty requestId
+  ok   GET /api/sessions/aae6d5740cd241b3b178f27ba09e4c6a returns 200
+  ok   GET after malformed JSON equals the confirmed envelope
+  ok   unknown direction 'up' returns 400
+  ok   unknown direction: code INVALID_REQUEST
+  ok   unknown direction: non-empty requestId
+  ok   GET /api/sessions/aae6d5740cd241b3b178f27ba09e4c6a returns 200
+  ok   GET after the unknown direction is unchanged
+  ok   after-write failure returns 500
+  ok   after-write failure: code SAVE_FAILED
+  ok   after-write failure: non-empty requestId
+  ok   GET /api/sessions/aae6d5740cd241b3b178f27ba09e4c6a returns 200
+  ok   GET after SAVE_FAILED keeps every confirmed field
+  ok   G2: create returns 201
+  G2 session 43c02462bbda4bccb12ba4a84b167c97
+  ok   G2: east returns 200
+  ok   G2: east returns 200
+  ok   G2: south returns 200
+  ok   G2: south returns 200
+  ok   G2: East/East/South/South state equals F06 (won, score 10, (2,2), 2 moves, [t1])
+  ok   GET /api/sessions/43c02462bbda4bccb12ba4a84b167c97 returns 200
+  ok   G2: GET after the win equals the winning envelope
+  ok   G2: action after completion returns 409
+  ok   G2: action after completion: code GAME_COMPLETE
+  ok   G2: action after completion: non-empty requestId
+  ok   GET /api/sessions/43c02462bbda4bccb12ba4a84b167c97 returns 200
+  ok   G2: GET after the rejected action still equals the winning envelope
+PASS HTTP integration tests (session aae6d5740cd241b3b178f27ba09e4c6a)
+tests exit 0
+  ok   hint: hint returns 200
+  ok   hint: source is model (mode success)
+  ok   hint: direction is permitted from stored (1,0): east (forged (2,1) would give north)
+  ok   hint: requestId present
+  ok   hint: W3.07 envelope: hint.action is a move, explanation 1-160 units
+  ok   hint: hint did not change stored state (GET equals East envelope)
+  SKIP browser: Playwright is not installed (facilitator: npm ci && npx playwright install chromium in D:\Projects\SWE_Project\Week_5\Week_5\Assests\integrated-release\browser). HTTP checks above still ran.
+api: http://127.0.0.1:58374 (database D:\Projects\SWE_Project\final-project\attempts\s8-gate2-rehearse-success\data\game.db)
+  ok   restart: GET 51199cecc5844fa99e1437fe678ddd0c equals the last confirmed state
+PASS rehearsal, hint mode success (browser checks SKIPPED); summary D:\Projects\SWE_Project\final-project\attempts\s8-gate2-rehearse-success/rehearsal.json
+
+===== rehearse-validation: python -I ../Week_5/Week_5/Assests/integrated-release/run.py rehearse --source project --workspace attempts/s8-gate2-rehearse-validation --hint-mode validation
+source: D:\Projects\SWE_Project\final-project\project
+build: dotnet build C:\Users\<user>\AppData\Local\Temp\w5b-972xjeyv\src\Academy.slnx -c Release (log: D:\Projects\SWE_Project\final-project\attempts\s8-gate2-rehearse-validation\build.log)
+migrate: Applied migrations: 20261010222958_InitialSessions / Database: D:\Projects\SWE_Project\final-project\attempts\s8-gate2-rehearse-validation\data\game.db
+hint server: simulated model mode 'validation' on port 60919
+api: http://127.0.0.1:60918 (database D:\Projects\SWE_Project\final-project\attempts\s8-gate2-rehearse-validation\data\game.db)
+tests: dotnet Tests/bin/Release/net10.0/Tests.dll
+Testing http://127.0.0.1:60918
+  ok   create returns 201
+  ok   created state equals F01
+  ok   legal East returns 200
+  ok   East moves to x=1
+  ok   East leaves five moves
+  ok   GET /api/sessions/1fef0123b44c4ad7a4707b00557ffd18 returns 200
+  ok   subsequent GET equals the confirmed envelope
+  ok   South into the wall returns 409
+  ok   South into the wall: code ILLEGAL_ACTION
+  ok   South into the wall: non-empty requestId
+  ok   GET /api/sessions/1fef0123b44c4ad7a4707b00557ffd18 returns 200
+  ok   GET after the wall equals the confirmed envelope
+  ok   malformed JSON returns 400
+  ok   malformed JSON: code INVALID_REQUEST
+  ok   malformed JSON: non-empty requestId
+  ok   GET /api/sessions/1fef0123b44c4ad7a4707b00557ffd18 returns 200
+  ok   GET after malformed JSON equals the confirmed envelope
+  ok   unknown direction 'up' returns 400
+  ok   unknown direction: code INVALID_REQUEST
+  ok   unknown direction: non-empty requestId
+  ok   GET /api/sessions/1fef0123b44c4ad7a4707b00557ffd18 returns 200
+  ok   GET after the unknown direction is unchanged
+  ok   after-write failure returns 500
+  ok   after-write failure: code SAVE_FAILED
+  ok   after-write failure: non-empty requestId
+  ok   GET /api/sessions/1fef0123b44c4ad7a4707b00557ffd18 returns 200
+  ok   GET after SAVE_FAILED keeps every confirmed field
+  ok   G2: create returns 201
+  G2 session f0c0977fabe74f44af3a94f45bda3631
+  ok   G2: east returns 200
+  ok   G2: east returns 200
+  ok   G2: south returns 200
+  ok   G2: south returns 200
+  ok   G2: East/East/South/South state equals F06 (won, score 10, (2,2), 2 moves, [t1])
+  ok   GET /api/sessions/f0c0977fabe74f44af3a94f45bda3631 returns 200
+  ok   G2: GET after the win equals the winning envelope
+  ok   G2: action after completion returns 409
+  ok   G2: action after completion: code GAME_COMPLETE
+  ok   G2: action after completion: non-empty requestId
+  ok   GET /api/sessions/f0c0977fabe74f44af3a94f45bda3631 returns 200
+  ok   G2: GET after the rejected action still equals the winning envelope
+PASS HTTP integration tests (session 1fef0123b44c4ad7a4707b00557ffd18)
+tests exit 0
+  ok   hint: hint returns 200
+  ok   hint: source is fallback (mode validation)
+  ok   hint: direction is permitted from stored (1,0): east (forged (2,1) would give north)
+  ok   hint: requestId present
+  ok   hint: W3.07 envelope: hint.action is a move, explanation 1-160 units
+  ok   hint: hint did not change stored state (GET equals East envelope)
+  SKIP browser: Playwright is not installed (facilitator: npm ci && npx playwright install chromium in D:\Projects\SWE_Project\Week_5\Week_5\Assests\integrated-release\browser). HTTP checks above still ran.
+api: http://127.0.0.1:60918 (database D:\Projects\SWE_Project\final-project\attempts\s8-gate2-rehearse-validation\data\game.db)
+  ok   restart: GET 39bd7df74f4542d0a341a0f01a5c7098 equals the last confirmed state
+PASS rehearsal, hint mode validation (browser checks SKIPPED); summary D:\Projects\SWE_Project\final-project\attempts\s8-gate2-rehearse-validation/rehearsal.json
+
+===== rehearse-timeout: python -I ../Week_5/Week_5/Assests/integrated-release/run.py rehearse --source project --workspace attempts/s8-gate2-rehearse-timeout --hint-mode timeout
+source: D:\Projects\SWE_Project\final-project\project
+build: dotnet build C:\Users\<user>\AppData\Local\Temp\w5b-z4v3qu6r\src\Academy.slnx -c Release (log: D:\Projects\SWE_Project\final-project\attempts\s8-gate2-rehearse-timeout\build.log)
+migrate: Applied migrations: 20261010222958_InitialSessions / Database: D:\Projects\SWE_Project\final-project\attempts\s8-gate2-rehearse-timeout\data\game.db
+hint server: simulated model mode 'timeout' on port 60939
+api: http://127.0.0.1:60937 (database D:\Projects\SWE_Project\final-project\attempts\s8-gate2-rehearse-timeout\data\game.db)
+tests: dotnet Tests/bin/Release/net10.0/Tests.dll
+Testing http://127.0.0.1:60937
+  ok   create returns 201
+  ok   created state equals F01
+  ok   legal East returns 200
+  ok   East moves to x=1
+  ok   East leaves five moves
+  ok   GET /api/sessions/beeaba266d824a81ae064f6bbe5b76d2 returns 200
+  ok   subsequent GET equals the confirmed envelope
+  ok   South into the wall returns 409
+  ok   South into the wall: code ILLEGAL_ACTION
+  ok   South into the wall: non-empty requestId
+  ok   GET /api/sessions/beeaba266d824a81ae064f6bbe5b76d2 returns 200
+  ok   GET after the wall equals the confirmed envelope
+  ok   malformed JSON returns 400
+  ok   malformed JSON: code INVALID_REQUEST
+  ok   malformed JSON: non-empty requestId
+  ok   GET /api/sessions/beeaba266d824a81ae064f6bbe5b76d2 returns 200
+  ok   GET after malformed JSON equals the confirmed envelope
+  ok   unknown direction 'up' returns 400
+  ok   unknown direction: code INVALID_REQUEST
+  ok   unknown direction: non-empty requestId
+  ok   GET /api/sessions/beeaba266d824a81ae064f6bbe5b76d2 returns 200
+  ok   GET after the unknown direction is unchanged
+  ok   after-write failure returns 500
+  ok   after-write failure: code SAVE_FAILED
+  ok   after-write failure: non-empty requestId
+  ok   GET /api/sessions/beeaba266d824a81ae064f6bbe5b76d2 returns 200
+  ok   GET after SAVE_FAILED keeps every confirmed field
+  ok   G2: create returns 201
+  G2 session c750d9827c9f4ee4b8e645f130ffc85c
+  ok   G2: east returns 200
+  ok   G2: east returns 200
+  ok   G2: south returns 200
+  ok   G2: south returns 200
+  ok   G2: East/East/South/South state equals F06 (won, score 10, (2,2), 2 moves, [t1])
+  ok   GET /api/sessions/c750d9827c9f4ee4b8e645f130ffc85c returns 200
+  ok   G2: GET after the win equals the winning envelope
+  ok   G2: action after completion returns 409
+  ok   G2: action after completion: code GAME_COMPLETE
+  ok   G2: action after completion: non-empty requestId
+  ok   GET /api/sessions/c750d9827c9f4ee4b8e645f130ffc85c returns 200
+  ok   G2: GET after the rejected action still equals the winning envelope
+PASS HTTP integration tests (session beeaba266d824a81ae064f6bbe5b76d2)
+tests exit 0
+  ok   hint: hint returns 200
+  ok   hint: source is fallback (mode timeout)
+  ok   hint: direction is permitted from stored (1,0): east (forged (2,1) would give north)
+  ok   hint: requestId present
+  ok   hint: W3.07 envelope: hint.action is a move, explanation 1-160 units
+  ok   hint: hint did not change stored state (GET equals East envelope)
+  SKIP browser: Playwright is not installed (facilitator: npm ci && npx playwright install chromium in D:\Projects\SWE_Project\Week_5\Week_5\Assests\integrated-release\browser). HTTP checks above still ran.
+api: http://127.0.0.1:60937 (database D:\Projects\SWE_Project\final-project\attempts\s8-gate2-rehearse-timeout\data\game.db)
+  ok   restart: GET ca9e10fb75374e1eb2ab1963c167a900 equals the last confirmed state
+PASS rehearsal, hint mode timeout (browser checks SKIPPED); summary D:\Projects\SWE_Project\final-project\attempts\s8-gate2-rehearse-timeout/rehearsal.json
+
+===== browser-supplied: python -I checks/browser-test.py --source project --workspace attempts/s8-gate2-browser-supplied --test browser-runtime/rehearse.mjs
+source: D:\Projects\SWE_Project\final-project\project
+build: dotnet build C:\Users\<user>\AppData\Local\Temp\w5b-6iwvqekl\src\Academy.slnx -c Release (log: D:\Projects\SWE_Project\final-project\attempts\s8-gate2-browser-supplied\build.log)
+migrate: Applied migrations: 20261010222958_InitialSessions / Database: D:\Projects\SWE_Project\final-project\attempts\s8-gate2-browser-supplied\data\game.db
+hint server: simulated model mode 'success' on port 65185
+api: http://127.0.0.1:65184 (database D:\Projects\SWE_Project\final-project\attempts\s8-gate2-browser-supplied\data\game.db)
+browser test: node D:\Projects\SWE_Project\final-project\browser-runtime\rehearse.mjs http://127.0.0.1:65184 success (W5_BROWSER_DIR=D:\Projects\SWE_Project\final-project\browser-runtime)
+  ok   browser: New game shows (0,0)
+  ok   browser: East renders (1,0), five moves, score 0
+  ok   browser: South shows ILLEGAL_ACTION with a request ID (ILLEGAL_ACTION: Move rejected; confirmed state is unchanged. (request req-d99e6eaacc62))
+  ok   browser: display unchanged after the rejected South
+  ok   browser: independent GET unchanged after the rejected South
+  ok   browser: hint source model (Hint (model): east - Simulated model: east moves you closer to the treasure.)
+  ok   browser: hint did not move the player
+  ok   browser: East, South, South: won with score 10 at (2,2)
+  ok   browser: subsequent GET agrees: won, score 10
+  ok   browser: Load session shows the same confirmed state
+PASS browser checks
+browser test exit 0 (log D:\Projects\SWE_Project\final-project\attempts\s8-gate2-browser-supplied/browser.log)
+
+===== browser-g1: python -I checks/browser-test.py --source project --workspace attempts/s8-gate2-browser-g1 --test project/browser-tests/completed-game.mjs
+source: D:\Projects\SWE_Project\final-project\project
+build: dotnet build C:\Users\<user>\AppData\Local\Temp\w5b-ofv8kv8u\src\Academy.slnx -c Release (log: D:\Projects\SWE_Project\final-project\attempts\s8-gate2-browser-g1\build.log)
+migrate: Applied migrations: 20261010222958_InitialSessions / Database: D:\Projects\SWE_Project\final-project\attempts\s8-gate2-browser-g1\data\game.db
+hint server: simulated model mode 'success' on port 53840
+api: http://127.0.0.1:53839 (database D:\Projects\SWE_Project\final-project\attempts\s8-gate2-browser-g1\data\game.db)
+browser test: node D:\Projects\SWE_Project\final-project\project\browser-tests\completed-game.mjs http://127.0.0.1:53839 success (W5_BROWSER_DIR=D:\Projects\SWE_Project\final-project\browser-runtime)
+  ok   G1: new game: four direction buttons enabled
+  ok   G1: East, East, South, South shows won, score 10, (2,2)
+  ok   G1: independent GET agrees: won, score 10
+  ok   G1: after the win all four direction buttons are disabled
+  ok   G1: after the win a completion message is shown ("You won with a score of 10! Choose New game to play again.")
+  ok   G1: after Hint on a completed game the direction buttons stay disabled
+  ok   G1: forced action after the win: 409 GAME_COMPLETE with requestId (409 GAME_COMPLETE req-a5f2755a0d21)
+  ok   G1: independent GET after the forced action is unchanged
+  ok   G1: New game shows (0,0), playing
+  ok   G1: after New game the direction buttons are enabled again
+  ok   G1: after New game the completion message is hidden
+  ok   G1: East/West x3 shows lost with 0 moves
+  ok   G1: after the loss all four direction buttons are disabled
+  ok   G1: after the loss a completion message is shown ("Game over: you ran out of moves. Choose New game to play again.")
+  ok   G1: reload + Load session shows the stored lost game
+  ok   G1: reload + Load session of a completed game: direction buttons disabled
+  ok   G1: reload + Load session of a completed game: message shown
+PASS G1 completed-game checks
+browser test exit 0 (log D:\Projects\SWE_Project\final-project\attempts\s8-gate2-browser-g1/browser.log)
+
+===== browser-hints-success: python -I checks/browser-test.py --source project --workspace attempts/s8-gate2-hints-success --test project/browser-tests/hints.mjs --hint-mode success
+source: D:\Projects\SWE_Project\final-project\project
+build: dotnet build C:\Users\<user>\AppData\Local\Temp\w5b-n60588vf\src\Academy.slnx -c Release (log: D:\Projects\SWE_Project\final-project\attempts\s8-gate2-hints-success\build.log)
+migrate: Applied migrations: 20261010222958_InitialSessions / Database: D:\Projects\SWE_Project\final-project\attempts\s8-gate2-hints-success\data\game.db
+hint server: simulated model mode 'success' on port 61751
+api: http://127.0.0.1:61750 (database D:\Projects\SWE_Project\final-project\attempts\s8-gate2-hints-success\data\game.db)
+browser test: node D:\Projects\SWE_Project\final-project\project\browser-tests\hints.mjs http://127.0.0.1:61750 success (W5_BROWSER_DIR=D:\Projects\SWE_Project\final-project\browser-runtime)
+  ok   hint[success]: setup: East shows (1,0)
+  ok   hint[success]: hint source is model ("Hint (model): east - Simulated model: east moves you closer to the treasure.")
+  ok   hint[success]: advice is the permitted move east from stored (1,0)
+  ok   hint[success]: hint did not change the display (position, moves, score, collected, status)
+  ok   hint[success]: independent GET after the hint is unchanged
+  ok   hint[success]: game still playable: East moves to (2,0), score 10
+  ok   hint[success]: after a move the previous advice is no longer displayed ("")
+  ok   hint[success]: new hint is for the new stored state: south ("Hint (model): south - Simulated model: south moves you closer to the exit.")
+  ok   hint[success]: after New game the previous advice is no longer displayed ("")
+PASS hint checks (success)
+browser test exit 0 (log D:\Projects\SWE_Project\final-project\attempts\s8-gate2-hints-success/browser.log)
+
+===== browser-hints-validation: python -I checks/browser-test.py --source project --workspace attempts/s8-gate2-hints-validation --test project/browser-tests/hints.mjs --hint-mode validation
+source: D:\Projects\SWE_Project\final-project\project
+build: dotnet build C:\Users\<user>\AppData\Local\Temp\w5b-ksfr951a\src\Academy.slnx -c Release (log: D:\Projects\SWE_Project\final-project\attempts\s8-gate2-hints-validation\build.log)
+migrate: Applied migrations: 20261010222958_InitialSessions / Database: D:\Projects\SWE_Project\final-project\attempts\s8-gate2-hints-validation\data\game.db
+hint server: simulated model mode 'validation' on port 61353
+api: http://127.0.0.1:61352 (database D:\Projects\SWE_Project\final-project\attempts\s8-gate2-hints-validation\data\game.db)
+browser test: node D:\Projects\SWE_Project\final-project\project\browser-tests\hints.mjs http://127.0.0.1:61352 validation (W5_BROWSER_DIR=D:\Projects\SWE_Project\final-project\browser-runtime)
+  ok   hint[validation]: setup: East shows (1,0)
+  ok   hint[validation]: hint source is fallback ("Hint (fallback): east - Fallback (simulated model answer failed validation): east is the first permitted direction in N, E, S, W order.")
+  ok   hint[validation]: advice is the permitted move east from stored (1,0)
+  ok   hint[validation]: hint did not change the display (position, moves, score, collected, status)
+  ok   hint[validation]: independent GET after the hint is unchanged
+  ok   hint[validation]: game still playable: East moves to (2,0), score 10
+  ok   hint[validation]: after a move the previous advice is no longer displayed ("")
+  ok   hint[validation]: new hint is for the new stored state: south ("Hint (fallback): south - Fallback (simulated model answer failed validation): south is the first permitted direction in N, E, S, W order.")
+  ok   hint[validation]: after New game the previous advice is no longer displayed ("")
+PASS hint checks (validation)
+browser test exit 0 (log D:\Projects\SWE_Project\final-project\attempts\s8-gate2-hints-validation/browser.log)
+
+===== browser-hints-timeout: python -I checks/browser-test.py --source project --workspace attempts/s8-gate2-hints-timeout --test project/browser-tests/hints.mjs --hint-mode timeout
+source: D:\Projects\SWE_Project\final-project\project
+build: dotnet build C:\Users\<user>\AppData\Local\Temp\w5b-qn_s2tu2\src\Academy.slnx -c Release (log: D:\Projects\SWE_Project\final-project\attempts\s8-gate2-hints-timeout\build.log)
+migrate: Applied migrations: 20261010222958_InitialSessions / Database: D:\Projects\SWE_Project\final-project\attempts\s8-gate2-hints-timeout\data\game.db
+hint server: simulated model mode 'timeout' on port 56205
+api: http://127.0.0.1:56204 (database D:\Projects\SWE_Project\final-project\attempts\s8-gate2-hints-timeout\data\game.db)
+browser test: node D:\Projects\SWE_Project\final-project\project\browser-tests\hints.mjs http://127.0.0.1:56204 timeout (W5_BROWSER_DIR=D:\Projects\SWE_Project\final-project\browser-runtime)
+  ok   hint[timeout]: setup: East shows (1,0)
+  ok   hint[timeout]: hint source is fallback ("Hint (fallback): east - Fallback (simulated model timed out): east is the first permitted direction in N, E, S, W order.")
+  ok   hint[timeout]: advice is the permitted move east from stored (1,0)
+  ok   hint[timeout]: hint did not change the display (position, moves, score, collected, status)
+  ok   hint[timeout]: independent GET after the hint is unchanged
+  ok   hint[timeout]: game still playable: East moves to (2,0), score 10
+  ok   hint[timeout]: after a move the previous advice is no longer displayed ("")
+  ok   hint[timeout]: new hint is for the new stored state: south ("Hint (fallback): south - Fallback (simulated model timed out): south is the first permitted direction in N, E, S, W order.")
+  ok   hint[timeout]: after New game the previous advice is no longer displayed ("")
+PASS hint checks (timeout)
+browser test exit 0 (log D:\Projects\SWE_Project\final-project\attempts\s8-gate2-hints-timeout/browser.log)
+
+===== browser-hints-unavailable: python -I checks/browser-test.py --source project --workspace attempts/s8-gate2-hints-unavailable --test project/browser-tests/hints.mjs --no-hint
+source: D:\Projects\SWE_Project\final-project\project
+build: dotnet build C:\Users\<user>\AppData\Local\Temp\w5b-21xv8u04\src\Academy.slnx -c Release (log: D:\Projects\SWE_Project\final-project\attempts\s8-gate2-hints-unavailable\build.log)
+migrate: Applied migrations: 20261010222958_InitialSessions / Database: D:\Projects\SWE_Project\final-project\attempts\s8-gate2-hints-unavailable\data\game.db
+hint server: NOT started (HINT_URL port 53066 has no listener)
+api: http://127.0.0.1:53065 (database D:\Projects\SWE_Project\final-project\attempts\s8-gate2-hints-unavailable\data\game.db)
+browser test: node D:\Projects\SWE_Project\final-project\project\browser-tests\hints.mjs http://127.0.0.1:53065 unavailable (W5_BROWSER_DIR=D:\Projects\SWE_Project\final-project\browser-runtime)
+  ok   hint[unavailable]: setup: East shows (1,0)
+  ok   hint[unavailable]: stopped hint server shows HINT_UNAVAILABLE with a request ID ("HINT_UNAVAILABLE: The hint service is unavailable; game state is unchanged. (request req-5f91c5d27f88)")
+  ok   hint[unavailable]: no advice is displayed when the service is unavailable
+  ok   hint[unavailable]: hint did not change the display (position, moves, score, collected, status)
+  ok   hint[unavailable]: independent GET after the hint is unchanged
+  ok   hint[unavailable]: game still playable: East moves to (2,0), score 10
+  ok   hint[unavailable]: after a move the previous advice is no longer displayed ("")
+PASS hint checks (unavailable)
+browser test exit 0 (log D:\Projects\SWE_Project\final-project\attempts\s8-gate2-hints-unavailable/browser.log)
+
+===== SUMMARY (revision 72e1a86)
+  xunit-rules                  exit 0
+  js-rules-parity              exit 0
+  http-suite                   exit 0
+  rehearse-success             exit 0
+  rehearse-validation          exit 0
+  rehearse-timeout             exit 0
+  browser-supplied             exit 0
+  browser-g1                   exit 0
+  browser-hints-success        exit 0
+  browser-hints-validation     exit 0
+  browser-hints-timeout        exit 0
+  browser-hints-unavailable    exit 0
+PASS quality gate (12 suites)
+EXIT 0

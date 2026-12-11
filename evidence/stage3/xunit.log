@@ -1,0 +1,22 @@
+  Passed Academy.Rules.Tests.FixtureParityTests.RulesAgreeWithFixture(id: "F10A") [254 ms]
+  Passed Academy.Rules.Tests.RuleVerificationTests.ReenteringCollectedTreasureDoesNotScoreAgain [257 ms]
+  Passed Academy.Rules.Tests.FixtureParityTests.RulesAgreeWithFixture(id: "F04") [2 ms]
+  Passed Academy.Rules.Tests.RuleVerificationTests.PublicStartEastEastSouthSouthWinsWithScoreTen [1 ms]
+  Passed Academy.Rules.Tests.FixtureParityTests.RulesAgreeWithFixture(id: "F11") [1 ms]
+  Passed Academy.Rules.Tests.RuleVerificationTests.SameInputAlwaysGivesSameOutput [1 ms]
+  Passed Academy.Rules.Tests.FixtureParityTests.RulesAgreeWithFixture(id: "F05") [4 ms]
+  Passed Academy.Rules.Tests.FixtureParityTests.RulesAgreeWithFixture(id: "F06") [5 ms]
+  Passed Academy.Rules.Tests.FixtureParityTests.RulesAgreeWithFixture(id: "F09A") [2 ms]
+  Passed Academy.Rules.Tests.FixtureParityTests.RulesAgreeWithFixture(id: "F03") [18 ms]
+  Passed Academy.Rules.Tests.FixtureParityTests.RulesAgreeWithFixture(id: "F09B") [2 ms]
+  Passed Academy.Rules.Tests.FixtureParityTests.RulesAgreeWithFixture(id: "F10B") [1 ms]
+  Passed Academy.Rules.Tests.FixtureParityTests.RulesAgreeWithFixture(id: "F08") [2 ms]
+  Passed Academy.Rules.Tests.FixtureParityTests.RulesAgreeWithFixture(id: "F07") [2 ms]
+  Passed Academy.Rules.Tests.FixtureParityTests.RulesAgreeWithFixture(id: "F01") [1 ms]
+  Passed Academy.Rules.Tests.FixtureParityTests.RulesAgreeWithFixture(id: "F02") [1 ms]
+  Passed Academy.Rules.Tests.FixtureParityTests.All13FixturesArePresent [< 1 ms]
+Test Run Successful.
+Total tests: 17
+     Passed: 17
+ Total time: 2.8986 Seconds
+EXIT 0

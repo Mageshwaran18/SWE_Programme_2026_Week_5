@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "sourceCommit": "04ee62084fc13c2a8b7483507e24e90a045b8caf",
+  "releaseLabel": "candidate",
+  "started": "2026-12-10T12:20:15+00:00",
+  "httpTests": {
+    "exit": 0,
+    "workspace": "t/ (inside this pipeline record folder)"
+  },
+  "archive": "D:\\Projects\\SWE_Project\\final-project\\attempts\\release\\pipeline-04ee62084fc13c2a8b7483507e24e90a045b8caf\\image.tar.gz",
+  "image": "local-archive/academy-w5-api:candidate-04ee62084fc1",
+  "imageId": "sha256:30fc1ba1893c5b99f5d41c0c851f2d62966781d8b3430d02c5abdbbcc2e30469",
+  "imageKind": "local-archive",
+  "finished": "2026-12-10T12:20:32+00:00"
+}

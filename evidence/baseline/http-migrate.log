@@ -1,0 +1,5 @@
+$ dotnet C:\Users\<user>\AppData\Local\Temp\w5b-oswiwf2h\src\Api\bin\Release\net10.0\Api.dll --migrate
+Applied migrations: 20261010222958_InitialSessions
+Database: D:\Projects\SWE_Project\final-project\attempts\baseline-http\data\game.db
+
+exit 0

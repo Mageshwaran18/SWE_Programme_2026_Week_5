@@ -1,0 +1,4 @@
+tables: ['__EFMigrationsLock', '__EFMigrationsHistory', 'Sessions']
+migrations: [('20261010222958_InitialSessions', '10.0.12')]
+row count: 2
+G2 row: ('9ab3d027432e48e5be5f35ae2e555ae7', 'reference', '{"position":{"x":2,"y":2},"movesRemaining":2,"score":10,"collected":["t1"],"status":"won"}')

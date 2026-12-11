@@ -1,0 +1,35 @@
+* 5fb10b4 (HEAD -> main, origin/main) README: PowerShell commands for W5_PACKAGE
+* 50bc86e Redact Windows account name in evidence log paths before publishing
+* 64e1ed7 Presentation notes: learner's own understanding for stage 0
+* d2a6463 Presentation notes: learner's own understanding for stages 1-9
+* 4c3f8a8 Stage 10: mock Q&A recorded (revised answers correct); handover done
+* ca3b10e Stage 10: evidence index, project plan, presentation outline and demo script; fresh-clone gate PASS
+* f19693a Stage 10: README and handover
+* 17065bb Stage 9: final-revision quality gate PASS; progress and notes
+* 0ae3176 Stage 9: release and recovery documented; final release candidate-04ee62084fc1
+* 08835af Stage 9: release evidence; browser tests resolve relative W5_BROWSER_DIR
+* 4c10118 Release: label the G1-G3 build as candidate (X-Lab-Release)
+* 92d78aa Stage 8: quality gate PASS (12 suites) on 72e1a86
+* 72e1a86 Stage 8: quality gate script
+* 8e42232 Stage 7 doc spacing
+* 2e55a9b Stage 7: learner browser SAVE_FAILED trace recorded; gate met (Grafana not verified)
+* 6571d71 Stage 7: request-ID trace of injected SAVE_FAILED through log, span and stored state (Grafana not verified)
+* d9c74b4 Stage 6: learner usefulness judgements recorded; gate met
+* 3ef7f60 G3: clear stale hint advice when the server confirms a new state; green in all hint modes
+* 33e0324 Stage 6: hint findings doc (gates pass; stale advice H-S proposed as G3)
+* 065f098 Stage 6: hint browser checks in four modes; stale advice observed (red)
+* ed2b642 G1: record learner manual browser play-through
+* 3e83970 G1: completed-game message and disabled move controls; green 17/17, regressions pass
+* 103988e G1: browser acceptance test and runner; red run on unchanged page (7 gap checks fail)
+* 7b28030 Stage 4: G2 owned HTTP test, red evidence, persistence and restart evidence
+* 7a0bbf0 Progress: record Stage 3 checkpoint correction
+* 8606e47 Stage 3: rule verification tests, JS rules parity check, mutation evidence
+* 66b3282 Progress: refresh Stage 0/1 statuses
+* 33629eb Progress: record learner checkpoint on fail-first tests
+* 0b65f88 Presentation notes: authoritative state, acceptance criteria
+* 0b4e672 Stage 2 agreed; Playwright runtime copy; supplied browser checker passes on baseline
+* 4d6f145 Stage 2: draft scope and acceptance criteria (G1 completed-game UI, G2 owned HTTP test)
+* 634d5ed Stage 1: learner browser play-through and log correlation; baseline gate met
+* 0b57b41 Stage 1: baseline test, xUnit and rehearsal evidence (partial)
+* d456ad4 Stage 0: inventory, progress log, presentation notes, line-ending rules
+* 15cb51b Supplied: Week 5 integrated checkpoint (prepare.py 10), unmodified

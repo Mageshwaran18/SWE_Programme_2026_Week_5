@@ -1,0 +1,13 @@
+{
+  "time": "2026-12-10T12:21:42+00:00",
+  "configurationRevision": "2a0deb2b7a5579589dd0fda85138d3f994f11e5c",
+  "selectedImage": "local-archive/academy-w5-api:known-good-bcf215c535d4",
+  "migrationImage": "local-archive/academy-w5-api:known-good-bcf215c535d4",
+  "pipelineImageId": "sha256:11b8b5c463c7a727210b4be3fc7ee4b76c54ae3a43e44c71c3f617fdad44e6c3",
+  "mode": "LOCAL RECONCILE (not Argo CD): Recreate on this machine",
+  "storage": "D:\\Projects\\SWE_Project\\final-project\\attempts\\release\\retained-data",
+  "serviceUrl": "http://127.0.0.1:56021",
+  "runtimeImageId": "sha256:11b8b5c463c7a727210b4be3fc7ee4b76c54ae3a43e44c71c3f617fdad44e6c3",
+  "ready": true,
+  "healthRelease": "known-good"
+}

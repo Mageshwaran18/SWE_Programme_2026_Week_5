@@ -1,0 +1,10 @@
+hint server: NOT started (HINT_URL port 62512 has no listener)
+  ok   hint[unavailable]: setup: East shows (1,0)
+  ok   hint[unavailable]: stopped hint server shows HINT_UNAVAILABLE with a request ID ("HINT_UNAVAILABLE: The hint service is unavailable; game state is unchanged. (request req-2d450375e7df)")
+  ok   hint[unavailable]: no advice is displayed when the service is unavailable
+  ok   hint[unavailable]: hint did not change the display (position, moves, score, collected, status)
+  ok   hint[unavailable]: independent GET after the hint is unchanged
+  ok   hint[unavailable]: game still playable: East moves to (2,0), score 10
+  ok   hint[unavailable]: after a move the previous advice is no longer displayed ("")
+PASS hint checks (unavailable)
+browser test exit 0 (log D:\Projects\SWE_Project\final-project\attempts\s6-before-unavailable/browser.log)

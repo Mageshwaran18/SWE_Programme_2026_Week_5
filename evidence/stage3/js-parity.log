@@ -1,0 +1,30 @@
+  ok   13 fixture files present (found 13)
+  ok   F01: Start: initial state from the reference board
+  ok   F01: input not mutated
+  ok   F02: East from the start is accepted and costs one move
+  ok   F02: input not mutated
+  ok   F03: Moving into the wall is rejected and state is unchanged
+  ok   F03: input not mutated
+  ok   F04: Moving off the board edge is rejected and state is unchanged
+  ok   F04: input not mutated
+  ok   F05: Reaching the treasure scores ten and records it once
+  ok   F05: input not mutated
+  ok   F06: Reaching the exit holding the treasure wins
+  ok   F06: input not mutated
+  ok   F07: Final-move win: winning is checked before the zero-budget loss
+  ok   F07: input not mutated
+  ok   F08: Spending the last move without winning loses
+  ok   F08: input not mutated
+  ok   F09A: Actions after a win are rejected and state is unchanged
+  ok   F09A: input not mutated
+  ok   F09B: Actions after a loss are rejected and state is unchanged
+  ok   F09B: input not mutated
+  ok   F10A: An unknown direction is rejected as invalid
+  ok   F10A: input not mutated
+  ok   F10B: A missing direction is rejected as invalid
+  ok   F10B: input not mutated
+  ok   F11: Reaching the exit without the treasure does not win
+  ok   F11: input not mutated
+  ok   re-entering collected treasure: score stays 10, t1 once, one move charged
+PASS JS rules parity
+EXIT 0

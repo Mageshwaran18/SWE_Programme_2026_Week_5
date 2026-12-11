@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "sourceCommit": "bcf215c535d44a9f7c954b9d847b9fbf627fed30",
+  "releaseLabel": "known-good",
+  "started": "2026-12-10T12:18:12+00:00",
+  "httpTests": {
+    "exit": 0,
+    "workspace": "t/ (inside this pipeline record folder)"
+  },
+  "archive": "D:\\Projects\\SWE_Project\\final-project\\attempts\\release\\pipeline-bcf215c535d44a9f7c954b9d847b9fbf627fed30\\image.tar.gz",
+  "image": "local-archive/academy-w5-api:known-good-bcf215c535d4",
+  "imageId": "sha256:11b8b5c463c7a727210b4be3fc7ee4b76c54ae3a43e44c71c3f617fdad44e6c3",
+  "imageKind": "local-archive",
+  "finished": "2026-12-10T12:18:34+00:00"
+}

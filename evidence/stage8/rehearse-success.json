@@ -1,0 +1,33 @@
+{
+  "workspace": "D:\\Projects\\SWE_Project\\final-project\\attempts\\s8-gate2-rehearse-success",
+  "hintMode": "success",
+  "liveModel": false,
+  "httpTestsExit": 0,
+  "hintPassed": true,
+  "hintEvidence": {
+    "sessionId": "51199cecc5844fa99e1437fe678ddd0c",
+    "hint": {
+      "hint": {
+        "action": {
+          "type": "move",
+          "direction": "east"
+        },
+        "explanation": "Simulated model: east moves you closer to the treasure."
+      },
+      "source": "model",
+      "requestId": "req-4b2e3423b81d"
+    },
+    "stateAfterHint": {
+      "position": {
+        "x": 1,
+        "y": 0
+      },
+      "movesRemaining": 5,
+      "score": 0,
+      "collected": [],
+      "status": "playing"
+    }
+  },
+  "browserPassed": null,
+  "retainedAfterRestart": true
+}

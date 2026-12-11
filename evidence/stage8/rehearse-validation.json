@@ -1,0 +1,33 @@
+{
+  "workspace": "D:\\Projects\\SWE_Project\\final-project\\attempts\\s8-gate2-rehearse-validation",
+  "hintMode": "validation",
+  "liveModel": false,
+  "httpTestsExit": 0,
+  "hintPassed": true,
+  "hintEvidence": {
+    "sessionId": "39bd7df74f4542d0a341a0f01a5c7098",
+    "hint": {
+      "hint": {
+        "action": {
+          "type": "move",
+          "direction": "east"
+        },
+        "explanation": "Fallback (simulated model answer failed validation): east is the first permitted direction in N, E, S, W order."
+      },
+      "source": "fallback",
+      "requestId": "req-e3072088190a"
+    },
+    "stateAfterHint": {
+      "position": {
+        "x": 1,
+        "y": 0
+      },
+      "movesRemaining": 5,
+      "score": 0,
+      "collected": [],
+      "status": "playing"
+    }
+  },
+  "browserPassed": null,
+  "retainedAfterRestart": true
+}

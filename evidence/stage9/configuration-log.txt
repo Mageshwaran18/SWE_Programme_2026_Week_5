@@ -1,0 +1,5 @@
+aca9ba5 Select local-archive/academy-w5-api:candidate-04ee62084fc1
+2a0deb2 Select local-archive/academy-w5-api:known-good-bcf215c535d4
+436fa51 Select local-archive/academy-w5-api:candidate-04ee62084fc1
+cab9211 Select local-archive/academy-w5-api:known-good-bcf215c535d4
+560f464 Initial configuration (no image selected)

@@ -1,0 +1,21 @@
+# Generated build output (recreated by `dotnet build`)
+bin/
+obj/
+publish/
+node_modules/
+__pycache__/
+
+# Live / persisted databases: never commit player data
+*.db
+*.db-shm
+*.db-wal
+
+# Test/serve/release workspaces (logs + databases). Selected evidence is copied into evidence/.
+attempts/
+
+# Secrets and private environment records must never be committed
+.env
+*.env
+kubeconfig*
+*.pem
+*.key

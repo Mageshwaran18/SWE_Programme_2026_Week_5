@@ -1,0 +1,33 @@
+{
+  "workspace": "D:\\Projects\\SWE_Project\\final-project\\attempts\\s8-gate2-rehearse-timeout",
+  "hintMode": "timeout",
+  "liveModel": false,
+  "httpTestsExit": 0,
+  "hintPassed": true,
+  "hintEvidence": {
+    "sessionId": "ca9e10fb75374e1eb2ab1963c167a900",
+    "hint": {
+      "hint": {
+        "action": {
+          "type": "move",
+          "direction": "east"
+        },
+        "explanation": "Fallback (simulated model timed out): east is the first permitted direction in N, E, S, W order."
+      },
+      "source": "fallback",
+      "requestId": "req-a6eb85859522"
+    },
+    "stateAfterHint": {
+      "position": {
+        "x": 1,
+        "y": 0
+      },
+      "movesRemaining": 5,
+      "score": 0,
+      "collected": [],
+      "status": "playing"
+    }
+  },
+  "browserPassed": null,
+  "retainedAfterRestart": true
+}

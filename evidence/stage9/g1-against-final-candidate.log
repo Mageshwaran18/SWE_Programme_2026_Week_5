@@ -1,0 +1,19 @@
+  ok   G1: new game: four direction buttons enabled
+  ok   G1: East, East, South, South shows won, score 10, (2,2)
+  ok   G1: independent GET agrees: won, score 10
+  ok   G1: after the win all four direction buttons are disabled
+  ok   G1: after the win a completion message is shown ("You won with a score of 10! Choose New game to play again.")
+  ok   G1: after Hint on a completed game the direction buttons stay disabled
+  ok   G1: forced action after the win: 409 GAME_COMPLETE with requestId (409 GAME_COMPLETE req-0fbd34d5b212)
+  ok   G1: independent GET after the forced action is unchanged
+  ok   G1: New game shows (0,0), playing
+  ok   G1: after New game the direction buttons are enabled again
+  ok   G1: after New game the completion message is hidden
+  ok   G1: East/West x3 shows lost with 0 moves
+  ok   G1: after the loss all four direction buttons are disabled
+  ok   G1: after the loss a completion message is shown ("Game over: you ran out of moves. Choose New game to play again.")
+  ok   G1: reload + Load session shows the stored lost game
+  ok   G1: reload + Load session of a completed game: direction buttons disabled
+  ok   G1: reload + Load session of a completed game: message shown
+PASS G1 completed-game checks
+EXIT 0

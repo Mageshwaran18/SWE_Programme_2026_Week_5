@@ -1,0 +1,3 @@
+FAIL quality gate: uncommitted changes. Commit first so results belong to one revision.
+?? evidence/stage8/
+EXIT 1

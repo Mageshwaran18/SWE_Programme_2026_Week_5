@@ -1,0 +1,405 @@
+diff --git a/Api/Program.cs b/Api/Program.cs
+index a66aa92..d707d15 100644
+--- a/Api/Program.cs
++++ b/Api/Program.cs
+@@ -6,7 +6,7 @@ using Academy.Api;
+ //   dotnet Api.dll --migrate     explicit migration, then exit (the container init step)
+ 
+ // Release label compiled into the image and returned in X-Lab-Release (W5.08/W5.09 change it).
+-const string Release = "known-good";
++const string Release = "candidate"; // P5 release decision: candidate label for the G1-G3 release
+ 
+ var migrate = args.Contains("--migrate");
+ var builder = WebApplication.CreateBuilder(args.Where(a => a != "--migrate").ToArray());
+diff --git a/Api/wwwroot/app.js b/Api/wwwroot/app.js
+index ed3b96c..f16bbf7 100644
+--- a/Api/wwwroot/app.js
++++ b/Api/wwwroot/app.js
+@@ -5,6 +5,7 @@ import { getBoard, createSession, loadSession, sendAction, requestHint } from '.
+ const $ = (selector) => document.querySelector(selector);
+ let board = null;
+ let confirmed = null; // the last envelope the server confirmed
++let busy = false;     // a request is in flight (UI state, not game state)
+ 
+ function cellLabel(x, y, state) {
+   if (board.walls.some((w) => w.x === x && w.y === y)) return 'wall';
+@@ -39,11 +40,48 @@ function render() {
+   show('collected', s ? (s.collected.length ? s.collected.join(', ') : 'none') : '-');
+   show('status', s ? s.status : '-');
+   if (confirmed) $('#session-id').value = confirmed.sessionId;
++  showCompletion(s);
++  updateControls();
+ }
+ 
+-function setBusy(busy) {
++// >>> P5 G1 owned (learner: Mageshwaran): completed-game message and move controls.
++// Uses only the server-confirmed status; the server still rejects late actions (409 GAME_COMPLETE).
++function isComplete() {
++  return !!confirmed && confirmed.state.status !== 'playing';
++}
++
++function showCompletion(s) {
++  const box = $('#completion');
++  const text = !s || s.status === 'playing' ? ''
++    : s.status === 'won' ? `You won with a score of ${s.score}! Choose New game to play again.`
++      : 'Game over: you ran out of moves. Choose New game to play again.';
++  box.hidden = text === '';
++  box.textContent = text;
++  box.dataset.status = s ? s.status : '';
++}
++
++/** Every button is disabled while busy; direction buttons also stay disabled once the game is complete. */
++function updateControls() {
++  for (const button of document.querySelectorAll('button')) {
++    button.disabled = busy || ('direction' in button.dataset && isComplete());
++  }
++}
++// <<< P5 G1 owned
++
++// >>> P5 G3 owned (learner: Mageshwaran): advice is only valid for the state it was
++// computed from. Called after the server confirms a new state; a rejected move keeps the advice.
++function clearHint() {
++  const box = $('#hint-result');
++  box.hidden = true;
++  box.textContent = '';
++  delete box.dataset.source;
++}
++// <<< P5 G3 owned
++
++function setBusy(value) {
++  busy = value;
+   $('#busy').hidden = !busy;
+-  for (const button of document.querySelectorAll('button')) button.disabled = busy;
++  updateControls();
+ }
+ 
+ function showError(error) {
+@@ -59,6 +97,7 @@ async function perform(work) {
+   showError(null);
+   try {
+     confirmed = await work();
++    clearHint(); // P5 G3: advice was for the previous state
+   } catch (error) {
+     showError(error); // recoverable: the previous confirmed state stays on screen
+   } finally {
+diff --git a/Api/wwwroot/index.html b/Api/wwwroot/index.html
+index 7f83bee..4b73fae 100644
+--- a/Api/wwwroot/index.html
++++ b/Api/wwwroot/index.html
+@@ -36,6 +36,7 @@
+           <dt>Collected</dt><dd data-field="collected">-</dd>
+           <dt>Status</dt><dd data-field="status">-</dd>
+         </dl>
++        <p id="completion" class="completion" role="status" hidden></p>
+         <p id="busy" class="busy" hidden>Waiting for the server...</p>
+         <p id="error" class="error" role="alert" hidden></p>
+       </div>
+diff --git a/Api/wwwroot/styles.css b/Api/wwwroot/styles.css
+index 7dd72d3..0d2654c 100644
+--- a/Api/wwwroot/styles.css
++++ b/Api/wwwroot/styles.css
+@@ -15,4 +15,6 @@ button:disabled { opacity: .5; cursor: progress; }
+ .error { color: #9b1c1c; background: #fdecec; padding: .5rem; border-radius: 4px; }
+ .hint { background: #eef6ff; padding: .5rem; border-radius: 4px; }
+ .busy { color: #555; }
++.completion { font-weight: bold; padding: .5rem; border-radius: 4px; background: #e8f5e9; color: #1b5e20; }
++.completion[data-status="lost"] { background: #fff4e5; color: #7a4100; }
+ .fail { display: block; margin: .5rem 0; font-size: .9rem; }
+diff --git a/Rules.Tests/RuleVerificationTests.cs b/Rules.Tests/RuleVerificationTests.cs
+new file mode 100644
+index 0000000..683f01f
+--- /dev/null
++++ b/Rules.Tests/RuleVerificationTests.cs
+@@ -0,0 +1,68 @@
++using System.Text.Json;
++using Academy.Rules;
++using Xunit;
++
++namespace Academy.Rules.Tests;
++
++/// <summary>
++/// P5 Stage 3 verification (learner-owned). Covers rules the shared fixtures do not:
++/// a full public-start game, re-entering an already collected treasure, and determinism.
++/// Fixtures F01-F11 are not changed: they are shared with the TypeScript/JavaScript rules.
++/// </summary>
++public class RuleVerificationTests
++{
++    private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
++
++    private static Board Board() => JsonSerializer.Deserialize<Board>(
++        File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "fixtures", "board-reference.json")), Json)!;
++
++    private static string AsJson(object value) => JsonSerializer.Serialize(value, Json);
++
++    [Fact]
++    public void PublicStartEastEastSouthSouthWinsWithScoreTen()
++    {
++        var board = Board();
++        var state = Rules.InitialState(board);
++        foreach (var direction in new[] { "east", "east", "south", "south" })
++        {
++            var result = Rules.EvaluateMove(board, state, new MoveAction("move", direction));
++            Assert.True(result.Accepted, $"{direction} from ({state.Position.X},{state.Position.Y}) should be accepted");
++            state = result.State;
++        }
++
++        Assert.Equal(new Position(2, 2), state.Position);
++        Assert.Equal(2, state.MovesRemaining);
++        Assert.Equal(10, state.Score);
++        Assert.Equal(new[] { "t1" }, state.Collected);
++        Assert.Equal("won", state.Status);
++    }
++
++    [Fact]
++    public void ReenteringCollectedTreasureDoesNotScoreAgain()
++    {
++        var board = Board();
++        // Collected t1 at (2,0), stepped West to (1,0); now steps back East onto (2,0).
++        var state = new GameState(new Position(1, 0), 3, 10, new[] { "t1" }, "playing");
++
++        var result = Rules.EvaluateMove(board, state, new MoveAction("move", "east"));
++
++        Assert.True(result.Accepted);
++        Assert.Equal(new Position(2, 0), result.State.Position);
++        Assert.Equal(2, result.State.MovesRemaining); // still costs one move
++        Assert.Equal(10, result.State.Score);          // not 20
++        Assert.Equal(new[] { "t1" }, result.State.Collected); // recorded once
++    }
++
++    [Fact]
++    public void SameInputAlwaysGivesSameOutput()
++    {
++        var board = Board();
++        var state = Rules.InitialState(board);
++        var action = new MoveAction("move", "east");
++
++        var first = AsJson(Rules.EvaluateMove(board, state, action));
++        var second = AsJson(Rules.EvaluateMove(board, state, action));
++
++        Assert.Equal(first, second);
++    }
++}
+diff --git a/Tests/Program.cs b/Tests/Program.cs
+index 97fb015..8e4c884 100644
+--- a/Tests/Program.cs
++++ b/Tests/Program.cs
+@@ -58,5 +58,30 @@ if (Environment.GetEnvironmentVariable("TRAINING_FAILURES") == "1")
+     Check(JsonNode.DeepEquals(confirmed, await GetSessionAsync(client, id)), "GET after SAVE_FAILED keeps every confirmed field");
+ }
+ 
++// --- P5 G2 owned: public-start win, then an action after completion changes nothing ------------
++// >>> P5 G2 owned (learner: Mageshwaran)
++// Fresh session from the public start (not a seeded near-finish state). Oracle for the winning
++// state: fixture F06 expected state = (2,2), 2 moves, score 10, [t1], won.
++var g2Created = await client.PostAsJsonAsync("/api/sessions", new { boardId = "reference" });
++Check((int)g2Created.StatusCode == 201, "G2: create returns 201");
++var g2Id = (await ReadJsonAsync(g2Created))["sessionId"]!.GetValue<string>();
++Console.WriteLine($"  G2 session {g2Id}");
++
++JsonNode? g2Won = null;
++foreach (var direction in new[] { "east", "east", "south", "south" })
++{
++    var step = await MoveAsync(client, g2Id, direction);
++    Check((int)step.StatusCode == 200, $"G2: {direction} returns 200");
++    g2Won = await ReadJsonAsync(step);
++}
++Check(JsonNode.DeepEquals(g2Won!["state"], FixtureState("F06")), "G2: East/East/South/South state equals F06 (won, score 10, (2,2), 2 moves, [t1])");
++Check(JsonNode.DeepEquals(g2Won, await GetSessionAsync(client, g2Id)), "G2: GET after the win equals the winning envelope");
++
++var afterWin = await MoveAsync(client, g2Id, "north");
++Check((int)afterWin.StatusCode == 409, "G2: action after completion returns 409");
++CheckError(await ReadJsonAsync(afterWin), "GAME_COMPLETE", "G2: action after completion");
++Check(JsonNode.DeepEquals(g2Won, await GetSessionAsync(client, g2Id)), "G2: GET after the rejected action still equals the winning envelope");
++// <<< P5 G2 owned
++
+ Console.WriteLine($"PASS HTTP integration tests (session {id})");
+ return 0;
+diff --git a/browser-tests/completed-game.mjs b/browser-tests/completed-game.mjs
+new file mode 100644
+index 0000000..954e68d
+--- /dev/null
++++ b/browser-tests/completed-game.mjs
+@@ -0,0 +1,100 @@
++// P5 G1 acceptance test (learner-owned: Mageshwaran).
++// Completed-game message and disabled move controls, through the real page in Chromium.
++//   W5_BROWSER_DIR=<folder with node_modules/playwright> node browser-tests/completed-game.mjs <baseUrl>
++// Every check names one observable fact. Expected BEFORE the G1 change: the "disabled" and
++// "message" checks FAIL; the gameplay and stored-state checks pass.
++import { createRequire } from 'node:module';
++import { join } from 'node:path';
++
++const browserDir = process.env.W5_BROWSER_DIR;
++if (!browserDir) {
++  console.error('Set W5_BROWSER_DIR to the folder that contains node_modules/playwright.');
++  process.exit(2);
++}
++const { chromium } = createRequire(join(browserDir, 'package.json'))('playwright');
++
++const [base = 'http://127.0.0.1:5055'] = process.argv.slice(2);
++let failures = 0;
++function check(condition, message) {
++  console.log(`  ${condition ? 'ok  ' : 'FAIL'} G1: ${message}`);
++  if (!condition) failures += 1;
++}
++
++const browser = await chromium.launch();
++try {
++  const page = await browser.newPage();
++  await page.goto(base);
++  await page.waitForSelector('.cell');
++
++  const field = (name) => page.locator(`[data-field="${name}"]`).innerText();
++  const idle = () => page.waitForSelector('#busy', { state: 'hidden' });
++  const click = async (selector) => { await page.click(selector); await idle(); };
++  const moveButtons = () => page.$$eval('[data-direction]', (bs) => bs.map((b) => b.disabled));
++  // Count is checked too: "all of zero buttons are disabled" would be true by accident.
++  const allDisabled = (states) => states.length === 4 && states.every((d) => d);
++  const allEnabled = (states) => states.length === 4 && states.every((d) => !d);
++  const completion = async () => {
++    const box = page.locator('#completion');
++    return (await box.count()) === 1 && (await box.isVisible()) ? await box.innerText() : '';
++  };
++  const stored = () => page.evaluate(async () => {
++    const id = document.querySelector('#session-id').value;
++    return (await (await fetch(`/api/sessions/${id}`)).json()).state;
++  });
++
++  // --- Win from the public start --------------------------------------------------------------
++  await click('#new-game');
++  check(allEnabled(await moveButtons()), 'new game: four direction buttons enabled');
++  for (const d of ['east', 'east', 'south', 'south']) await click(`[data-direction="${d}"]`);
++  check((await field('status')) === 'won' && (await field('score')) === '10' && (await field('position')) === '(2,2)',
++    'East, East, South, South shows won, score 10, (2,2)');
++  const won = await stored();
++  check(won.status === 'won' && won.score === 10, 'independent GET agrees: won, score 10');
++  check(allDisabled(await moveButtons()), 'after the win all four direction buttons are disabled');
++  const wonText = await completion();
++  check(wonText.includes('You won') && wonText.includes('New game'), `after the win a completion message is shown ("${wonText}")`);
++
++  // Hint must not re-enable the move buttons (its handler calls setBusy(false) without render()).
++  await click('#hint');
++  check(allDisabled(await moveButtons()), 'after Hint on a completed game the direction buttons stay disabled');
++
++  // A completed-session action sent anyway (bypassing the disabled buttons) cannot change stored state.
++  const forced = await page.evaluate(async () => {
++    const id = document.querySelector('#session-id').value;
++    const r = await fetch(`/api/sessions/${id}/actions`, {
++      method: 'POST', headers: { 'Content-Type': 'application/json' },
++      body: JSON.stringify({ type: 'move', direction: 'north' }),
++    });
++    return { status: r.status, body: await r.json() };
++  });
++  check(forced.status === 409 && forced.body.code === 'GAME_COMPLETE' && !!forced.body.requestId,
++    `forced action after the win: 409 GAME_COMPLETE with requestId (${forced.status} ${forced.body.code} ${forced.body.requestId})`);
++  check(JSON.stringify(await stored()) === JSON.stringify(won), 'independent GET after the forced action is unchanged');
++
++  // --- New game re-enables the controls -------------------------------------------------------
++  await click('#new-game');
++  check((await field('position')) === '(0,0)' && (await field('status')) === 'playing', 'New game shows (0,0), playing');
++  check(allEnabled(await moveButtons()), 'after New game the direction buttons are enabled again');
++  check((await completion()) === '', 'after New game the completion message is hidden');
++
++  // --- Loss: six accepted moves without reaching the exit -------------------------------------
++  for (const d of ['east', 'west', 'east', 'west', 'east', 'west']) await click(`[data-direction="${d}"]`);
++  check((await field('status')) === 'lost' && (await field('movesRemaining')) === '0', 'East/West x3 shows lost with 0 moves');
++  check(allDisabled(await moveButtons()), 'after the loss all four direction buttons are disabled');
++  const lostText = await completion();
++  check(lostText.includes('out of moves') && lostText.includes('New game'), `after the loss a completion message is shown ("${lostText}")`);
++
++  // --- Reload the page and load the completed session -----------------------------------------
++  const lostId = await page.inputValue('#session-id');
++  await page.reload();
++  await page.waitForSelector('.cell');
++  await page.fill('#session-id', lostId);
++  await click('#load-session');
++  check((await field('status')) === 'lost', 'reload + Load session shows the stored lost game');
++  check(allDisabled(await moveButtons()), 'reload + Load session of a completed game: direction buttons disabled');
++  check((await completion()).includes('out of moves'), 'reload + Load session of a completed game: message shown');
++} finally {
++  await browser.close();
++}
++console.log(failures === 0 ? 'PASS G1 completed-game checks' : `FAIL G1 completed-game checks (${failures})`);
++process.exit(failures === 0 ? 0 : 1);
+diff --git a/browser-tests/hints.mjs b/browser-tests/hints.mjs
+new file mode 100644
+index 0000000..258358f
+--- /dev/null
++++ b/browser-tests/hints.mjs
+@@ -0,0 +1,77 @@
++// P5 Stage 6 hint checks through the real page (learner-owned: Mageshwaran).
++//   W5_BROWSER_DIR=<folder with node_modules/playwright> node browser-tests/hints.mjs <baseUrl> <mode>
++//   mode = success | validation | timeout | unavailable (unavailable: API started without a hint server)
++// Runtime gates only (legality, source, no mutation, staleness, playable after failure).
++// Usefulness is a separate human judgement and is NOT checked here.
++import { createRequire } from 'node:module';
++import { join } from 'node:path';
++
++const browserDir = process.env.W5_BROWSER_DIR;
++if (!browserDir) {
++  console.error('Set W5_BROWSER_DIR to the folder that contains node_modules/playwright.');
++  process.exit(2);
++}
++const { chromium } = createRequire(join(browserDir, 'package.json'))('playwright');
++
++const [base = 'http://127.0.0.1:5055', mode = 'success'] = process.argv.slice(2);
++const expectedSource = mode === 'success' ? 'model' : 'fallback';
++let failures = 0;
++function check(condition, message) {
++  console.log(`  ${condition ? 'ok  ' : 'FAIL'} hint[${mode}]: ${message}`);
++  if (!condition) failures += 1;
++}
++
++const browser = await chromium.launch();
++try {
++  const page = await browser.newPage();
++  await page.goto(base);
++  await page.waitForSelector('.cell');
++
++  const field = (name) => page.locator(`[data-field="${name}"]`).innerText();
++  const shown = async () => JSON.stringify({ p: await field('position'), m: await field('movesRemaining'),
++    s: await field('score'), c: await field('collected'), st: await field('status') });
++  const idle = () => page.waitForSelector('#busy', { state: 'hidden' });
++  const click = async (selector) => { await page.click(selector); await idle(); };
++  const hintText = async () => ((await page.locator('#hint-result').isVisible()) ? await page.locator('#hint-result').innerText() : '');
++  const errorText = async () => ((await page.locator('#error').isVisible()) ? await page.locator('#error').innerText() : '');
++  const stored = () => page.evaluate(async () => {
++    const id = document.querySelector('#session-id').value;
++    return JSON.stringify((await (await fetch(`/api/sessions/${id}`)).json()).state);
++  });
++
++  await click('#new-game');
++  await click('[data-direction="east"]');
++  const before = { ui: await shown(), db: await stored() };
++  check(before.ui.includes('(1,0)'), 'setup: East shows (1,0)');
++
++  await click('#hint');
++  const first = await hintText();
++  if (mode === 'unavailable') {
++    const err = await errorText();
++    check(err.includes('HINT_UNAVAILABLE') && err.includes('request '), `stopped hint server shows HINT_UNAVAILABLE with a request ID ("${err}")`);
++    check(first === '', 'no advice is displayed when the service is unavailable');
++  } else {
++    check(first.includes(`(${expectedSource})`), `hint source is ${expectedSource} ("${first}")`);
++    check(/: east\b/.test(first), 'advice is the permitted move east from stored (1,0)');
++  }
++  check((await shown()) === before.ui, 'hint did not change the display (position, moves, score, collected, status)');
++  check((await stored()) === before.db, 'independent GET after the hint is unchanged');
++
++  // The game stays playable after the hint (success or failure).
++  await click('[data-direction="east"]');
++  check((await field('position')) === '(2,0)' && (await field('score')) === '10', 'game still playable: East moves to (2,0), score 10');
++  // Staleness: the advice was for (1,0); after the move it no longer applies.
++  check((await hintText()) === '', `after a move the previous advice is no longer displayed ("${await hintText()}")`);
++
++  if (mode !== 'unavailable') {
++    await click('#hint');
++    const second = await hintText();
++    check(/: south\b/.test(second) && second.includes(`(${expectedSource})`), `new hint is for the new stored state: south ("${second}")`);
++    await click('#new-game');
++    check((await hintText()) === '', `after New game the previous advice is no longer displayed ("${await hintText()}")`);
++  }
++} finally {
++  await browser.close();
++}
++console.log(failures === 0 ? `PASS hint checks (${mode})` : `FAIL hint checks (${mode}) (${failures})`);
++process.exit(failures === 0 ? 0 : 1);

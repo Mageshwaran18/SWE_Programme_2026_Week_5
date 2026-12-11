@@ -1,0 +1,5 @@
+  ok   after-write failure: code SAVE_FAILED
+  ok   GET after SAVE_FAILED keeps every confirmed field
+PASS HTTP integration tests (session 65855f199b6e4231916396534ab6e9d0)
+tests exit 0
+PASS run.py test (workspace D:\Projects\SWE_Project\final-project\attempts\g1-regress-http)

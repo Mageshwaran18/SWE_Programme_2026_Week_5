@@ -1,0 +1,14 @@
+### 1. .NET structured log (api.log)
+7:{"Timestamp":"2026-12-10T11:59:06.430Z","EventId":0,"LogLevel":"Warning","Category":"Academy.Api.Errors","Message":"Save failed for req-3cb94d5a4634: Training failure injected after the write and before commit.","State":{"RequestId":"req-3cb94d5a4634","Reason":"Training failure injected after the write and before commit.","{OriginalFormat}":"Save failed for {RequestId}: {Reason}"}}
+8:{"Timestamp":"2026-12-10T11:59:06.432Z","EventId":0,"LogLevel":"Information","Category":"Api","Message":"Game action req-3cb94d5a4634 completed 500 rejected 14f4585dd95a19b3745fa3564cc54c2f","State":{"RequestId":"req-3cb94d5a4634","Status":500,"Outcome":"rejected","TraceId":"14f4585dd95a19b3745fa3564cc54c2f","{OriginalFormat}":"Game action {RequestId} completed {Status} {Outcome} {TraceId}"}}
+
+### 2. telemetry span (action-spans.jsonl, written by collector)
+2:{"ts": "2026-12-10T11:59:06.4197866Z", "job": "academy-w5-actions", "session": "s7-telemetry", "name": "game.action", "spanId": "8ac5798fb6e285af", "spanStatus": "Error", "spanDurationMs": 12.3, "requestId": "req-3cb94d5a4634", "status": 500, "outcome": "rejected", "traceId": "14f4585dd95a19b3745fa3564cc54c2f", "durationMs": 12}
+
+### 3. data-source query (grafana-query.json) mode + records
+mode: local-mock (NOT Grafana/Loki evidence)
+requestId: req-3cb94d5a4634
+{"ts": "2026-12-10T11:59:06.4197866Z", "job": "academy-w5-actions", "session": "s7-telemetry", "name": "game.action", "spanId": "8ac5798fb6e285af", "spanStatus": "Error", "spanDurationMs": 12.3, "requestId": "req-3cb94d5a4634", "status": 500, "outcome": "rejected", "traceId": "14f4585dd95a19b3745fa3564cc54c2f", "durationMs": 12}
+
+### 4. stored rows (SQLite, read-only)
+f15b568cdcf94ce787549467fe884d8f {"position":{"x":1,"y":0},"movesRemaining":5,"score":0,"collected":[],"status":"playing"}

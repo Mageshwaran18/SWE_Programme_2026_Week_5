@@ -1,0 +1,11 @@
+  ok   hint[validation]: setup: East shows (1,0)
+  ok   hint[validation]: hint source is fallback ("Hint (fallback): east - Fallback (simulated model answer failed validation): east is the first permitted direction in N, E, S, W order.")
+  ok   hint[validation]: advice is the permitted move east from stored (1,0)
+  ok   hint[validation]: hint did not change the display (position, moves, score, collected, status)
+  ok   hint[validation]: independent GET after the hint is unchanged
+  ok   hint[validation]: game still playable: East moves to (2,0), score 10
+  FAIL hint[validation]: after a move the previous advice is no longer displayed ("Hint (fallback): east - Fallback (simulated model answer failed validation): east is the first permitted direction in N, E, S, W order.")
+  ok   hint[validation]: new hint is for the new stored state: south ("Hint (fallback): south - Fallback (simulated model answer failed validation): south is the first permitted direction in N, E, S, W order.")
+  FAIL hint[validation]: after New game the previous advice is no longer displayed ("Hint (fallback): south - Fallback (simulated model answer failed validation): south is the first permitted direction in N, E, S, W order.")
+FAIL hint checks (validation) (2)
+browser test exit 1 (log D:\Projects\SWE_Project\final-project\attempts\s6-before-validation/browser.log)

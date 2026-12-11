@@ -1,0 +1,5 @@
+21984b557a4f402883e5f6fdf91921d7 {"position":{"x":1,"y":0},"movesRemaining":5,"score":0,"collected":[],"status":"playing"}
+3ba9e301f83f46b89651da7659cdddf8 {"position":{"x":2,"y":2},"movesRemaining":2,"score":10,"collected":["t1"],"status":"won"}
+420d4894ad8540a7abf4534e59557662 {"position":{"x":1,"y":0},"movesRemaining":5,"score":0,"collected":[],"status":"playing"}
+8b240061ac794f5ab21e51d9457980e4 {"position":{"x":1,"y":0},"movesRemaining":5,"score":0,"collected":[],"status":"playing"}
+fd320e3d1fc94f768ccfeedb61285d09 {"position":{"x":0,"y":0},"movesRemaining":0,"score":0,"collected":[],"status":"lost"}

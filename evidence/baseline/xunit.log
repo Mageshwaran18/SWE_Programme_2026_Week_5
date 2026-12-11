@@ -1,0 +1,32 @@
+  Determining projects to restore...
+  Restored D:\Projects\SWE_Project\final-project\project\Rules\Rules.csproj (in 97 ms).
+  Restored D:\Projects\SWE_Project\final-project\project\Rules.Tests\Rules.Tests.csproj (in 241 ms).
+  Rules -> D:\Projects\SWE_Project\final-project\project\Rules\bin\Release\net10.0\Rules.dll
+  Rules.Tests -> D:\Projects\SWE_Project\final-project\project\Rules.Tests\bin\Release\net10.0\Rules.Tests.dll
+Test run for D:\Projects\SWE_Project\final-project\project\Rules.Tests\bin\Release\net10.0\Rules.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.46]   Discovering: Rules.Tests
+[xUnit.net 00:00:00.50]   Discovered:  Rules.Tests
+[xUnit.net 00:00:00.52]   Starting:    Rules.Tests
+  Passed Academy.Rules.Tests.FixtureParityTests.RulesAgreeWithFixture(id: "F10A") [834 ms]
+  Passed Academy.Rules.Tests.FixtureParityTests.RulesAgreeWithFixture(id: "F04") [16 ms]
+  Passed Academy.Rules.Tests.FixtureParityTests.RulesAgreeWithFixture(id: "F11") [17 ms]
+  Passed Academy.Rules.Tests.FixtureParityTests.RulesAgreeWithFixture(id: "F05") [17 ms]
+  Passed Academy.Rules.Tests.FixtureParityTests.RulesAgreeWithFixture(id: "F06") [18 ms]
+  Passed Academy.Rules.Tests.FixtureParityTests.RulesAgreeWithFixture(id: "F09A") [16 ms]
+[xUnit.net 00:00:01.72]   Finished:    Rules.Tests
+  Passed Academy.Rules.Tests.FixtureParityTests.RulesAgreeWithFixture(id: "F03") [61 ms]
+  Passed Academy.Rules.Tests.FixtureParityTests.RulesAgreeWithFixture(id: "F09B") [55 ms]
+  Passed Academy.Rules.Tests.FixtureParityTests.RulesAgreeWithFixture(id: "F10B") [16 ms]
+  Passed Academy.Rules.Tests.FixtureParityTests.RulesAgreeWithFixture(id: "F08") [26 ms]
+  Passed Academy.Rules.Tests.FixtureParityTests.RulesAgreeWithFixture(id: "F07") [35 ms]
+  Passed Academy.Rules.Tests.FixtureParityTests.RulesAgreeWithFixture(id: "F01") [29 ms]
+  Passed Academy.Rules.Tests.FixtureParityTests.RulesAgreeWithFixture(id: "F02") [28 ms]
+  Passed Academy.Rules.Tests.FixtureParityTests.All13FixturesArePresent [2 ms]
+
+Test Run Successful.
+Total tests: 14
+     Passed: 14
+ Total time: 3.9528 Seconds
+EXIT 0

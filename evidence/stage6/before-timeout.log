@@ -1,0 +1,11 @@
+  ok   hint[timeout]: setup: East shows (1,0)
+  ok   hint[timeout]: hint source is fallback ("Hint (fallback): east - Fallback (simulated model timed out): east is the first permitted direction in N, E, S, W order.")
+  ok   hint[timeout]: advice is the permitted move east from stored (1,0)
+  ok   hint[timeout]: hint did not change the display (position, moves, score, collected, status)
+  ok   hint[timeout]: independent GET after the hint is unchanged
+  ok   hint[timeout]: game still playable: East moves to (2,0), score 10
+  FAIL hint[timeout]: after a move the previous advice is no longer displayed ("Hint (fallback): east - Fallback (simulated model timed out): east is the first permitted direction in N, E, S, W order.")
+  ok   hint[timeout]: new hint is for the new stored state: south ("Hint (fallback): south - Fallback (simulated model timed out): south is the first permitted direction in N, E, S, W order.")
+  FAIL hint[timeout]: after New game the previous advice is no longer displayed ("Hint (fallback): south - Fallback (simulated model timed out): south is the first permitted direction in N, E, S, W order.")
+FAIL hint checks (timeout) (2)
+browser test exit 1 (log D:\Projects\SWE_Project\final-project\attempts\s6-before-timeout/browser.log)

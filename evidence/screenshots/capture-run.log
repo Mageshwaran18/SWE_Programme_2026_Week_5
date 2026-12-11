@@ -1,0 +1,7 @@
+  ok   screenshot 01-new-game.png
+  ok   screenshot 02-wall-rejected.png
+  ok   screenshot 03-hint.png
+  ok   screenshot 04-won.png
+PASS screenshots
+
+exit 0

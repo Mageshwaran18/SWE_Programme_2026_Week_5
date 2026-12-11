@@ -1,0 +1,205 @@
+# Commits and recorded PASS / FAIL / exit lines
+# Scope: this repository (P5, final-project). Generated: 2026-12-11 from `git log` and `grep` over evidence/.
+# Refresh: bash checks/evidence-summary.sh > evidence/00-summary-commits-and-exits.txt
+
+## Commits (oldest first)
+15cb51b  2026-12-08  Supplied: Week 5 integrated checkpoint (prepare.py 10), unmodified
+d456ad4  2026-12-08  Stage 0: inventory, progress log, presentation notes, line-ending rules
+0b57b41  2026-12-08  Stage 1: baseline test, xUnit and rehearsal evidence (partial)
+634d5ed  2026-12-08  Stage 1: learner browser play-through and log correlation; baseline gate met
+4d6f145  2026-12-08  Stage 2: draft scope and acceptance criteria (G1 completed-game UI, G2 owned HTTP test)
+0b4e672  2026-12-08  Stage 2 agreed; Playwright runtime copy; supplied browser checker passes on baseline
+0b65f88  2026-12-08  Presentation notes: authoritative state, acceptance criteria
+33629eb  2026-12-08  Progress: record learner checkpoint on fail-first tests
+66b3282  2026-12-08  Progress: refresh Stage 0/1 statuses
+8606e47  2026-12-08  Stage 3: rule verification tests, JS rules parity check, mutation evidence
+7a0bbf0  2026-12-08  Progress: record Stage 3 checkpoint correction
+7b28030  2026-12-09  Stage 4: G2 owned HTTP test, red evidence, persistence and restart evidence
+103988e  2026-12-09  G1: browser acceptance test and runner; red run on unchanged page (7 gap checks fail)
+3e83970  2026-12-09  G1: completed-game message and disabled move controls; green 17/17, regressions pass
+ed2b642  2026-12-10  G1: record learner manual browser play-through
+065f098  2026-12-10  Stage 6: hint browser checks in four modes; stale advice observed (red)
+33e0324  2026-12-10  Stage 6: hint findings doc (gates pass; stale advice H-S proposed as G3)
+3ef7f60  2026-12-10  G3: clear stale hint advice when the server confirms a new state; green in all hint modes
+d9c74b4  2026-12-10  Stage 6: learner usefulness judgements recorded; gate met
+6571d71  2026-12-10  Stage 7: request-ID trace of injected SAVE_FAILED through log, span and stored state (Grafana not verified)
+2e55a9b  2026-12-10  Stage 7: learner browser SAVE_FAILED trace recorded; gate met (Grafana not verified)
+8e42232  2026-12-10  Stage 7 doc spacing
+72e1a86  2026-12-10  Stage 8: quality gate script
+92d78aa  2026-12-10  Stage 8: quality gate PASS (12 suites) on 72e1a86
+4c10118  2026-12-10  Release: label the G1-G3 build as candidate (X-Lab-Release)
+08835af  2026-12-10  Stage 9: release evidence; browser tests resolve relative W5_BROWSER_DIR
+0ae3176  2026-12-10  Stage 9: release and recovery documented; final release candidate-04ee62084fc1
+17065bb  2026-12-10  Stage 9: final-revision quality gate PASS; progress and notes
+f19693a  2026-12-10  Stage 10: README and handover
+ca3b10e  2026-12-10  Stage 10: evidence index, project plan, presentation outline and demo script; fresh-clone gate PASS
+4c3f8a8  2026-12-11  Stage 10: mock Q&A recorded (revised answers correct); handover done
+d2a6463  2026-12-11  Presentation notes: learner's own understanding for stages 1-9
+64e1ed7  2026-12-11  Presentation notes: learner's own understanding for stage 0
+50bc86e  2026-12-11  Redact Windows account name in evidence log paths before publishing
+5fb10b4  2026-12-11  README: PowerShell commands for W5_PACKAGE
+
+## Recorded results per evidence file
+evidence/baseline/browser-rehearse-success.log:11:PASS browser checks
+evidence/baseline/http-migrate.log:5:exit 0
+evidence/baseline/http-tests.log:29:PASS HTTP integration tests (session 392b1588fa8f40789fa16f407d303e2f)
+evidence/baseline/http-tests.log:31:exit 0
+evidence/baseline/rehearse-timeout-tests.log:29:PASS HTTP integration tests (session 02a58ebde8994a4685ad75ab84663517)
+evidence/baseline/rehearse-timeout-tests.log:31:exit 0
+evidence/g1/after.log:19:PASS G1 completed-game checks
+evidence/g1/after.log:20:browser test exit 0 (log D:\Projects\SWE_Project\final-project\attempts\g1-after/browser.log)
+evidence/g1/before.log:19:FAIL G1 completed-game checks (7)
+evidence/g1/before.log:20:browser test exit 1 (log D:\Projects\SWE_Project\final-project\attempts\g1-before/browser.log)
+evidence/g1/regress-http.log:3:PASS HTTP integration tests (session 65855f199b6e4231916396534ab6e9d0)
+evidence/g1/regress-http.log:4:tests exit 0
+evidence/g1/regress-http.log:5:PASS run.py test (workspace D:\Projects\SWE_Project\final-project\attempts\g1-regress-http)
+evidence/g1/regress-supplied-browser.log:11:PASS browser checks
+evidence/g1/regress-supplied-browser.log:12:browser test exit 0 (log D:\Projects\SWE_Project\final-project\attempts\g1-regress-browser/browser.log)
+evidence/screenshots/capture-run.log:5:PASS screenshots
+evidence/screenshots/capture-run.log:7:exit 0
+evidence/stage10/fresh-clone-quality-gate.log:143:PASS HTTP integration tests (session 3dc08101f87a46b9ad5abaab45efbb3c)
+evidence/stage10/fresh-clone-quality-gate.log:144:tests exit 0
+evidence/stage10/fresh-clone-quality-gate.log:154:PASS rehearsal, hint mode success (browser checks SKIPPED); summary D:\Projects\SWE_Project\final-project\attempts\fresh-clone\attempts\fresh-rehearse
+evidence/stage10/fresh-clone-quality-gate.log:205:PASS HTTP integration tests (session 70621a1be661489c9e0e88b1b79527de)
+evidence/stage10/fresh-clone-quality-gate.log:206:tests exit 0
+evidence/stage10/fresh-clone-quality-gate.log:216:PASS rehearsal, hint mode validation (browser checks SKIPPED); summary D:\Projects\SWE_Project\final-project\attempts\fresh-clone\attempts\fresh-rehea
+evidence/stage10/fresh-clone-quality-gate.log:267:PASS HTTP integration tests (session 32969e69081543249da60dc2312a7418)
+evidence/stage10/fresh-clone-quality-gate.log:268:tests exit 0
+evidence/stage10/fresh-clone-quality-gate.log:278:PASS rehearsal, hint mode timeout (browser checks SKIPPED); summary D:\Projects\SWE_Project\final-project\attempts\fresh-clone\attempts\fresh-rehearse
+evidence/stage10/fresh-clone-quality-gate.log:297:PASS browser checks
+evidence/stage10/fresh-clone-quality-gate.log:298:browser test exit 0 (log D:\Projects\SWE_Project\final-project\attempts\fresh-clone\attempts\fresh-browser-supplied/browser.log)
+evidence/stage10/fresh-clone-quality-gate.log:324:PASS G1 completed-game checks
+evidence/stage10/fresh-clone-quality-gate.log:325:browser test exit 0 (log D:\Projects\SWE_Project\final-project\attempts\fresh-clone\attempts\fresh-browser-g1/browser.log)
+evidence/stage10/fresh-clone-quality-gate.log:343:PASS hint checks (success)
+evidence/stage10/fresh-clone-quality-gate.log:344:browser test exit 0 (log D:\Projects\SWE_Project\final-project\attempts\fresh-clone\attempts\fresh-hints-success/browser.log)
+evidence/stage10/fresh-clone-quality-gate.log:362:PASS hint checks (validation)
+evidence/stage10/fresh-clone-quality-gate.log:363:browser test exit 0 (log D:\Projects\SWE_Project\final-project\attempts\fresh-clone\attempts\fresh-hints-validation/browser.log)
+evidence/stage10/fresh-clone-quality-gate.log:381:PASS hint checks (timeout)
+evidence/stage10/fresh-clone-quality-gate.log:382:browser test exit 0 (log D:\Projects\SWE_Project\final-project\attempts\fresh-clone\attempts\fresh-hints-timeout/browser.log)
+evidence/stage10/fresh-clone-quality-gate.log:398:PASS hint checks (unavailable)
+evidence/stage10/fresh-clone-quality-gate.log:399:browser test exit 0 (log D:\Projects\SWE_Project\final-project\attempts\fresh-clone\attempts\fresh-hints-unavailable/browser.log)
+evidence/stage10/fresh-clone-quality-gate.log:39:PASS JS rules parity
+evidence/stage10/fresh-clone-quality-gate.log:402:  xunit-rules                  exit 0
+evidence/stage10/fresh-clone-quality-gate.log:403:  js-rules-parity              exit 0
+evidence/stage10/fresh-clone-quality-gate.log:404:  http-suite                   exit 0
+evidence/stage10/fresh-clone-quality-gate.log:405:  rehearse-success             exit 0
+evidence/stage10/fresh-clone-quality-gate.log:406:  rehearse-validation          exit 0
+evidence/stage10/fresh-clone-quality-gate.log:407:  rehearse-timeout             exit 0
+evidence/stage10/fresh-clone-quality-gate.log:408:  browser-supplied             exit 0
+evidence/stage10/fresh-clone-quality-gate.log:409:  browser-g1                   exit 0
+evidence/stage10/fresh-clone-quality-gate.log:410:  browser-hints-success        exit 0
+evidence/stage10/fresh-clone-quality-gate.log:411:  browser-hints-validation     exit 0
+evidence/stage10/fresh-clone-quality-gate.log:412:  browser-hints-timeout        exit 0
+evidence/stage10/fresh-clone-quality-gate.log:413:  browser-hints-unavailable    exit 0
+evidence/stage10/fresh-clone-quality-gate.log:414:PASS quality gate (12 suites)
+evidence/stage10/fresh-clone-quality-gate.log:90:PASS HTTP integration tests (session 6cd99f99cf32457198d3ea5ddb4fd11e)
+evidence/stage10/fresh-clone-quality-gate.log:91:tests exit 0
+evidence/stage10/fresh-clone-quality-gate.log:92:PASS run.py test (workspace D:\Projects\SWE_Project\final-project\attempts\fresh-clone\attempts\fresh-http)
+evidence/stage3/js-parity.log:29:PASS JS rules parity
+evidence/stage4/g2-http-tests.log:43:PASS HTTP integration tests (session 14f302f790874c9a98cb05de8bdd353d)
+evidence/stage4/g2-http-tests.log:45:exit 0
+evidence/stage4/g2-red-mutant-tests.log:43:exit 3762504530
+evidence/stage4/g2-red-peer-tests.log:14:exit 3762504530
+evidence/stage6/after-success.log:10:PASS hint checks (success)
+evidence/stage6/after-success.log:11:browser test exit 0 (log D:\Projects\SWE_Project\final-project\attempts\s6-after-success/browser.log)
+evidence/stage6/after-timeout.log:10:PASS hint checks (timeout)
+evidence/stage6/after-timeout.log:11:browser test exit 0 (log D:\Projects\SWE_Project\final-project\attempts\s6-after-timeout/browser.log)
+evidence/stage6/after-unavailable.log:8:PASS hint checks (unavailable)
+evidence/stage6/after-unavailable.log:9:browser test exit 0 (log D:\Projects\SWE_Project\final-project\attempts\s6-after-unavailable/browser.log)
+evidence/stage6/after-validation.log:10:PASS hint checks (validation)
+evidence/stage6/after-validation.log:11:browser test exit 0 (log D:\Projects\SWE_Project\final-project\attempts\s6-after-validation/browser.log)
+evidence/stage6/before-success.log:10:FAIL hint checks (success) (2)
+evidence/stage6/before-success.log:11:browser test exit 1 (log D:\Projects\SWE_Project\final-project\attempts\s6-before-success/browser.log)
+evidence/stage6/before-timeout.log:10:FAIL hint checks (timeout) (2)
+evidence/stage6/before-timeout.log:11:browser test exit 1 (log D:\Projects\SWE_Project\final-project\attempts\s6-before-timeout/browser.log)
+evidence/stage6/before-unavailable.log:10:browser test exit 0 (log D:\Projects\SWE_Project\final-project\attempts\s6-before-unavailable/browser.log)
+evidence/stage6/before-unavailable.log:9:PASS hint checks (unavailable)
+evidence/stage6/before-validation.log:10:FAIL hint checks (validation) (2)
+evidence/stage6/before-validation.log:11:browser test exit 1 (log D:\Projects\SWE_Project\final-project\attempts\s6-before-validation/browser.log)
+evidence/stage6/regress-completed-game.log:1:PASS G1 completed-game checks
+evidence/stage6/regress-completed-game.log:2:browser test exit 0 (log D:\Projects\SWE_Project\final-project\attempts\s6-regress-completed-game/browser.log)
+evidence/stage6/regress-http.log:3:PASS HTTP integration tests (session d1cdcb97716446698b3164a97e19dd85)
+evidence/stage6/regress-http.log:4:PASS run.py test (workspace D:\Projects\SWE_Project\final-project\attempts\s6-regress-http)
+evidence/stage6/regress-rehearse.log:1:PASS browser checks
+evidence/stage6/regress-rehearse.log:2:browser test exit 0 (log D:\Projects\SWE_Project\final-project\attempts\s6-regress-rehearse/browser.log)
+evidence/stage7/telemetry-run.log:14:PASS request-filtered data-source check
+evidence/stage8/aborted-first-attempt.log:1:FAIL quality gate: uncommitted changes. Commit first so results belong to one revision.
+evidence/stage8/quality-gate.log:143:PASS HTTP integration tests (session aae6d5740cd241b3b178f27ba09e4c6a)
+evidence/stage8/quality-gate.log:144:tests exit 0
+evidence/stage8/quality-gate.log:154:PASS rehearsal, hint mode success (browser checks SKIPPED); summary D:\Projects\SWE_Project\final-project\attempts\s8-gate2-rehearse-success/rehearsal.json
+evidence/stage8/quality-gate.log:205:PASS HTTP integration tests (session 1fef0123b44c4ad7a4707b00557ffd18)
+evidence/stage8/quality-gate.log:206:tests exit 0
+evidence/stage8/quality-gate.log:216:PASS rehearsal, hint mode validation (browser checks SKIPPED); summary D:\Projects\SWE_Project\final-project\attempts\s8-gate2-rehearse-validation/rehearsal.json
+evidence/stage8/quality-gate.log:267:PASS HTTP integration tests (session beeaba266d824a81ae064f6bbe5b76d2)
+evidence/stage8/quality-gate.log:268:tests exit 0
+evidence/stage8/quality-gate.log:278:PASS rehearsal, hint mode timeout (browser checks SKIPPED); summary D:\Projects\SWE_Project\final-project\attempts\s8-gate2-rehearse-timeout/rehearsal.json
+evidence/stage8/quality-gate.log:297:PASS browser checks
+evidence/stage8/quality-gate.log:298:browser test exit 0 (log D:\Projects\SWE_Project\final-project\attempts\s8-gate2-browser-supplied/browser.log)
+evidence/stage8/quality-gate.log:324:PASS G1 completed-game checks
+evidence/stage8/quality-gate.log:325:browser test exit 0 (log D:\Projects\SWE_Project\final-project\attempts\s8-gate2-browser-g1/browser.log)
+evidence/stage8/quality-gate.log:343:PASS hint checks (success)
+evidence/stage8/quality-gate.log:344:browser test exit 0 (log D:\Projects\SWE_Project\final-project\attempts\s8-gate2-hints-success/browser.log)
+evidence/stage8/quality-gate.log:362:PASS hint checks (validation)
+evidence/stage8/quality-gate.log:363:browser test exit 0 (log D:\Projects\SWE_Project\final-project\attempts\s8-gate2-hints-validation/browser.log)
+evidence/stage8/quality-gate.log:381:PASS hint checks (timeout)
+evidence/stage8/quality-gate.log:382:browser test exit 0 (log D:\Projects\SWE_Project\final-project\attempts\s8-gate2-hints-timeout/browser.log)
+evidence/stage8/quality-gate.log:398:PASS hint checks (unavailable)
+evidence/stage8/quality-gate.log:399:browser test exit 0 (log D:\Projects\SWE_Project\final-project\attempts\s8-gate2-hints-unavailable/browser.log)
+evidence/stage8/quality-gate.log:39:PASS JS rules parity
+evidence/stage8/quality-gate.log:402:  xunit-rules                  exit 0
+evidence/stage8/quality-gate.log:403:  js-rules-parity              exit 0
+evidence/stage8/quality-gate.log:404:  http-suite                   exit 0
+evidence/stage8/quality-gate.log:405:  rehearse-success             exit 0
+evidence/stage8/quality-gate.log:406:  rehearse-validation          exit 0
+evidence/stage8/quality-gate.log:407:  rehearse-timeout             exit 0
+evidence/stage8/quality-gate.log:408:  browser-supplied             exit 0
+evidence/stage8/quality-gate.log:409:  browser-g1                   exit 0
+evidence/stage8/quality-gate.log:410:  browser-hints-success        exit 0
+evidence/stage8/quality-gate.log:411:  browser-hints-validation     exit 0
+evidence/stage8/quality-gate.log:412:  browser-hints-timeout        exit 0
+evidence/stage8/quality-gate.log:413:  browser-hints-unavailable    exit 0
+evidence/stage8/quality-gate.log:414:PASS quality gate (12 suites)
+evidence/stage8/quality-gate.log:90:PASS HTTP integration tests (session 56c3b15868d34de1b829b984c02846a6)
+evidence/stage8/quality-gate.log:91:tests exit 0
+evidence/stage8/quality-gate.log:92:PASS run.py test (workspace D:\Projects\SWE_Project\final-project\attempts\s8-gate2-http)
+evidence/stage9/final-quality-gate.log:143:PASS HTTP integration tests (session ae2076fc6b394359b0728940f90be03b)
+evidence/stage9/final-quality-gate.log:144:tests exit 0
+evidence/stage9/final-quality-gate.log:154:PASS rehearsal, hint mode success (browser checks SKIPPED); summary D:\Projects\SWE_Project\final-project\attempts\s9-final-gate-rehearse-success/rehearsal.j
+evidence/stage9/final-quality-gate.log:205:PASS HTTP integration tests (session 95e2efafa48d4ec7ad17fa7dffc03bf4)
+evidence/stage9/final-quality-gate.log:206:tests exit 0
+evidence/stage9/final-quality-gate.log:216:PASS rehearsal, hint mode validation (browser checks SKIPPED); summary D:\Projects\SWE_Project\final-project\attempts\s9-final-gate-rehearse-validation/rehea
+evidence/stage9/final-quality-gate.log:267:PASS HTTP integration tests (session 267417408b344ad08055a7ee537244e2)
+evidence/stage9/final-quality-gate.log:268:tests exit 0
+evidence/stage9/final-quality-gate.log:278:PASS rehearsal, hint mode timeout (browser checks SKIPPED); summary D:\Projects\SWE_Project\final-project\attempts\s9-final-gate-rehearse-timeout/rehearsal.j
+evidence/stage9/final-quality-gate.log:297:PASS browser checks
+evidence/stage9/final-quality-gate.log:298:browser test exit 0 (log D:\Projects\SWE_Project\final-project\attempts\s9-final-gate-browser-supplied/browser.log)
+evidence/stage9/final-quality-gate.log:324:PASS G1 completed-game checks
+evidence/stage9/final-quality-gate.log:325:browser test exit 0 (log D:\Projects\SWE_Project\final-project\attempts\s9-final-gate-browser-g1/browser.log)
+evidence/stage9/final-quality-gate.log:343:PASS hint checks (success)
+evidence/stage9/final-quality-gate.log:344:browser test exit 0 (log D:\Projects\SWE_Project\final-project\attempts\s9-final-gate-hints-success/browser.log)
+evidence/stage9/final-quality-gate.log:362:PASS hint checks (validation)
+evidence/stage9/final-quality-gate.log:363:browser test exit 0 (log D:\Projects\SWE_Project\final-project\attempts\s9-final-gate-hints-validation/browser.log)
+evidence/stage9/final-quality-gate.log:381:PASS hint checks (timeout)
+evidence/stage9/final-quality-gate.log:382:browser test exit 0 (log D:\Projects\SWE_Project\final-project\attempts\s9-final-gate-hints-timeout/browser.log)
+evidence/stage9/final-quality-gate.log:398:PASS hint checks (unavailable)
+evidence/stage9/final-quality-gate.log:399:browser test exit 0 (log D:\Projects\SWE_Project\final-project\attempts\s9-final-gate-hints-unavailable/browser.log)
+evidence/stage9/final-quality-gate.log:39:PASS JS rules parity
+evidence/stage9/final-quality-gate.log:402:  xunit-rules                  exit 0
+evidence/stage9/final-quality-gate.log:403:  js-rules-parity              exit 0
+evidence/stage9/final-quality-gate.log:404:  http-suite                   exit 0
+evidence/stage9/final-quality-gate.log:405:  rehearse-success             exit 0
+evidence/stage9/final-quality-gate.log:406:  rehearse-validation          exit 0
+evidence/stage9/final-quality-gate.log:407:  rehearse-timeout             exit 0
+evidence/stage9/final-quality-gate.log:408:  browser-supplied             exit 0
+evidence/stage9/final-quality-gate.log:409:  browser-g1                   exit 0
+evidence/stage9/final-quality-gate.log:410:  browser-hints-success        exit 0
+evidence/stage9/final-quality-gate.log:411:  browser-hints-validation     exit 0
+evidence/stage9/final-quality-gate.log:412:  browser-hints-timeout        exit 0
+evidence/stage9/final-quality-gate.log:413:  browser-hints-unavailable    exit 0
+evidence/stage9/final-quality-gate.log:414:PASS quality gate (12 suites)
+evidence/stage9/final-quality-gate.log:90:PASS HTTP integration tests (session 675ac58097ee428cad02941b9a37f6a2)
+evidence/stage9/final-quality-gate.log:91:tests exit 0
+evidence/stage9/final-quality-gate.log:92:PASS run.py test (workspace D:\Projects\SWE_Project\final-project\attempts\s9-final-gate-http)
+evidence/stage9/g1-against-candidate-service.log:18:PASS G1 completed-game checks
+evidence/stage9/g1-against-final-candidate.log:18:PASS G1 completed-game checks
+evidence/stage9/g1-against-restored-known-good.log:18:FAIL G1 completed-game checks (7)

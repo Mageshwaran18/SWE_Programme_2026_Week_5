@@ -1,0 +1,3 @@
+# Keep the supplied LF line endings on checkout (Containerfile/scripts run inside Linux containers)
+* text=auto eol=lf
+*.db binary

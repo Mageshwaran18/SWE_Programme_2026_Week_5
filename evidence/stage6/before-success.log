@@ -1,0 +1,11 @@
+  ok   hint[success]: setup: East shows (1,0)
+  ok   hint[success]: hint source is model ("Hint (model): east - Simulated model: east moves you closer to the treasure.")
+  ok   hint[success]: advice is the permitted move east from stored (1,0)
+  ok   hint[success]: hint did not change the display (position, moves, score, collected, status)
+  ok   hint[success]: independent GET after the hint is unchanged
+  ok   hint[success]: game still playable: East moves to (2,0), score 10
+  FAIL hint[success]: after a move the previous advice is no longer displayed ("Hint (model): east - Simulated model: east moves you closer to the treasure.")
+  ok   hint[success]: new hint is for the new stored state: south ("Hint (model): south - Simulated model: south moves you closer to the exit.")
+  FAIL hint[success]: after New game the previous advice is no longer displayed ("Hint (model): south - Simulated model: south moves you closer to the exit.")
+FAIL hint checks (success) (2)
+browser test exit 1 (log D:\Projects\SWE_Project\final-project\attempts\s6-before-success/browser.log)

@@ -1,0 +1,2 @@
+04ee620 P5 candidate: G1 completed-game message + disabled controls, G2 owned HTTP test, G3 stale hint cleared; release label candidate
+bcf215c Known-good integrated checkpoint

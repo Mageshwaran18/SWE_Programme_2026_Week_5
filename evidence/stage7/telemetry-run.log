@@ -1,0 +1,16 @@
+  NOTE: Loki/Grafana unavailable: using the LOCAL MOCK query. This is NOT Grafana evidence.
+migrate: Applied migrations: 20261010222958_InitialSessions / Database: D:\Projects\SWE_Project\final-project\attempts\s7-telemetry\data\game.db
+hint server: simulated model mode 'success' on port 60108
+api: http://127.0.0.1:60107 (database D:\Projects\SWE_Project\final-project\attempts\s7-telemetry\data\game.db)
+accepted action: 200; injected failure: 500 SAVE_FAILED
+requestId of the failed action: req-3cb94d5a4634
+GET after failure: {"position": {"x": 1, "y": 0}, "movesRemaining": 5, "score": 0, "collected": [], "status": "playing"}
+  ok   record with this requestId reached the data source
+  ok   status 500
+  ok   outcome rejected
+  ok   traceId present
+  ok   stored state unchanged (F02)
+evidence: D:\Projects\SWE_Project\final-project\attempts\s7-telemetry/api.log, D:\Projects\SWE_Project\final-project\attempts\s7-telemetry\action-spans.jsonl, D:\Projects\SWE_Project\final-project\attempts\s7-telemetry/grafana-query.json (local-mock (NOT Grafana/Loki evidence))
+PASS request-filtered data-source check
+Browser: http://127.0.0.1:60107/ (start, East, tick Fail next save, East; correlate that request ID)
+EXIT 0
